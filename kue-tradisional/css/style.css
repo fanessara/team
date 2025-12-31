@@ -13102,97 +13102,89 @@ textarea.form-control {
   color: #82ae46 !important;
 }
 
-/* --- END: DESAIN NAVBAR --- */
-
-/* =======================================================
-   PROFESSIONAL UI/UX OVERRIDE - PONDOK KUE
-   ======================================================= */
-
-/* --- 1. TOP BAR REDESIGN (BAGIAN ATAS) --- */
-/* Mengganti warna Hijau menjadi Midnight Blue (Premium Look) */
+/
 body > .py-1.bg-primary {
-  background: #1c2a39 !important; /* Warna Biru Gelap Elegant */
-  padding: 12px 0 !important; /* Memberi nafas layout yang pas */
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Garis tipis halus */
+  background: #1c2a39 !important; 
+  padding: 12px 0 !important; 
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
   position: relative;
   z-index: 1002;
 }
 
-/* Memperbaiki Layout Flexbox agar tidak hancur/turun baris */
+
 body > .py-1.bg-primary .row.no-gutters {
   display: flex !important;
   align-items: center !important;
-  flex-wrap: nowrap !important; /* Mencegah elemen turun ke bawah */
+  flex-wrap: nowrap !important; 
 }
 
-/* Tipografi Text (Nomor HP & Email) */
+
 body > .py-1 .topper .text {
   font-family: "Poppins", sans-serif;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.5px;
-  color: #e0e0e0 !important; /* Putih Gading (Tidak bikin sakit mata) */
+  color: #e0e0e0 !important; 
   text-transform: uppercase;
 }
 
-/* Ikon Minimalis Modern */
+
 body > .py-1 .topper .icon {
   width: auto !important;
   height: auto !important;
-  background: transparent !important; /* Menghapus kotak background */
+  background: transparent !important; 
   margin-right: 8px !important;
   border: none !important;
 }
 
 body > .py-1 .topper .icon span {
-  color: #82ae46 !important; /* Aksen Hijau Logo agar tetap branding */
+  color: #82ae46 !important; 
   font-size: 15px;
   vertical-align: middle;
 }
 
-/* Slogan Kanan (Opsional) - Dibuat lebih redup agar fokus ke kontak */
+
 body > .py-1 .col-md-5 .text {
-  color: #8898aa !important; /* Warna abu kebiruan */
+  color: #8898aa !important; 
   font-style: italic;
 }
 
-/* --- 2. NAVBAR GLASSMORPHISM (NAVBAR KACA) --- */
+
 @media (min-width: 992px) {
-  /* Container Utama Navbar */
+  
   .ftco-navbar-light {
     position: absolute !important;
-    top: 48px; /* Jarak pas di bawah Top Bar */
+    top: 48px; 
     left: 0;
     right: 0;
     z-index: 1000;
     background: transparent !important;
     padding: 0 !important;
-    margin-top: 20px; /* Jarak estetik dari Top Bar */
+    margin-top: 20px; 
   }
 
-  /* Kotak Kaca di dalam Navbar */
+  
   .ftco-navbar-light .container {
-    /* Gradasi Putih Mewah ke Transparan */
+    
     background: linear-gradient(
       180deg,
       rgba(255, 255, 255, 0.95) 0%,
       rgba(255, 255, 255, 0.85) 100%
     );
-
-    /* Efek Blur (Kaca) */
+   
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
 
-    /* Styling Kotak */
-    border-radius: 50px; /* Membuat navbar menjadi kapsul (Pill Shape) modern */
-    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15); /* Bayangan soft */
+   
+    border-radius: 50px; 
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15); 
     padding: 5px 30px !important;
     border: 1px solid rgba(255, 255, 255, 0.4);
   }
 
-  /* Menu Item */
+ 
   .ftco-navbar-light .navbar-nav > .nav-item > .nav-link {
-    color: #333333 !important; /* Hitam agar terbaca di atas kaca */
+    color: #333333 !important; 
     font-weight: 600;
     font-size: 12px;
     padding-top: 15px;
@@ -13200,12 +13192,12 @@ body > .py-1 .col-md-5 .text {
     transition: color 0.3s ease;
   }
 
-  /* Efek Hover Menu */
+ 
   .ftco-navbar-light .navbar-nav > .nav-item > .nav-link:hover {
     color: #82ae46 !important;
   }
 
-  /* Brand Logo */
+  
   .ftco-navbar-light .navbar-brand {
     color: #82ae46 !important;
     font-weight: 800;
@@ -13213,7 +13205,7 @@ body > .py-1 .col-md-5 .text {
   }
 }
 
-/* --- 3. STICKY SCROLL EFFECT (Saat di-scroll ke bawah) --- */
+
 .ftco-navbar-light.scrolled {
   position: fixed !important;
   top: 0;
@@ -13230,54 +13222,45 @@ body > .py-1 .col-md-5 .text {
   border: none !important;
 }
 
-/* =======================================================
-   3. PREMIUM BACKGROUND & CARD STYLING (THEME: WARM VANILLA)
-   ======================================================= */
 
-/* =======================================================
-   3. PREMIUM BACKGROUND (THEME: STRAWBERRY MILKSHAKE)
-   ======================================================= */
-
-/* A. BACKGROUND UTAMA (Pink yang Lebih Terasa) */
 body {
-    /* Warna dasar: Pink Pastel yang manis */
+    
     background-color: #ffeef2 !important; 
     
-    /* Gradasi: Dari Pink Lembut (Atas) ke Pink Sedikit Lebih Gelap (Bawah) */
-    /* Ini bikin backgroundnya tidak pucat, tapi berwarna */
+   
     background-image: linear-gradient(180deg, #fff0f3 0%, #ffe3ec 100%) !important;
     
     background-attachment: fixed; 
-    color: #5e4b52; /* Warna teks: Coklat kemerahan gelap (serasi dengan pink) */
+    color: #5e4b52; 
 }
 
-/* Memastikan section lain transparan */
+
 .ftco-section, .bg-light {
     background-color: transparent !important;
 }
 
-/* B. KOTAK PRODUK (Putih di atas Pink) */
+
 .product {
     background: #ffffff !important;
-    border: 1px solid #ffdae5 !important; /* Garis tepi pink tipis */
-    border-radius: 25px !important; /* Sudut sangat bulat (Playful) */
+    border: 1px solid #ffdae5 !important; 
+    border-radius: 25px !important; 
     
-    /* Bayangan Pink yang "Glowing" */
+    
     box-shadow: 0 10px 30px rgba(233, 30, 99, 0.1) !important;
     
     overflow: hidden;
     transition: all 0.4s ease;
 }
 
-/* Efek Hover */
+
 .product:hover {
     transform: translateY(-10px);
-    /* Bayangan menjadi lebih pekat saat disentuh */
+    
     box-shadow: 0 20px 40px rgba(233, 30, 99, 0.25) !important;
-    border-color: #ff9eb5 !important; /* Garis tepi jadi lebih gelap */
+    border-color: #ff9eb5 !important; 
 }
 
-/* Teks dalam Produk */
+
 .product .text {
     padding: 20px !important;
     background: #ffffff !important;
@@ -13285,16 +13268,16 @@ body {
 }
 
 .product .text h3 a {
-    color: #4a2c36 !important; /* Judul warna Dark Choco */
+    color: #4a2c36 !important; 
     font-weight: 700;
     font-size: 18px;
     font-family: 'Poppins', sans-serif;
 }
 
-/* Harga & Label */
+
 .product .price {
     display: inline-block;
-    background: #ffecf2; /* Latar belakang harga pink muda */
+    background: #ffecf2; 
     padding: 8px 18px;
     border-radius: 20px;
     margin-top: 8px;
@@ -13302,25 +13285,25 @@ body {
 }
 
 .product .price span {
-    color: #d63384 !important; /* Angka harga warna Pink Fanta (Jelas) */
+    color: #d63384 !important; 
     font-weight: 800;
     font-size: 16px;
 }
 
-/* Tombol Aksi (Keranjang/Love) */
+
 .product .bottom-area a {
-    background: #d63384 !important; /* Tombol jadi Pink Tua */
+    background: #d63384 !important; 
     border-color: #d63384 !important;
 }
 .product .bottom-area a i {
     color: #fff !important;
 }
 .product .bottom-area a:hover {
-    background: #a61e61 !important; /* Lebih gelap saat hover */
+    background: #a61e61 !important; 
     border-color: #a61e61 !important;
 }
 
-/* C. LAYANAN (SERVICES) */
+
 .services {
     background: #ffffff !important;
     padding: 30px !important;
@@ -13335,42 +13318,41 @@ body {
     box-shadow: 0 15px 35px rgba(233, 30, 99, 0.15);
 }
 
-/* Ubah warna ikon services agar serasi */
+
 .services .icon {
-    background: #fff0f6 !important; /* Lingkaran pink muda */
-}
+    background: #fff0f6 !important; 
 .services .icon span {
-    color: #d63384 !important; /* Ikon pink tua */
+    color: #d63384 !important; 
 }
 
-/* B. KOTAK PRODUK (Card Styling) */
+
 .product {
-    background: #ffffff !important; /* Kotak tetap putih bersih */
+    background: #ffffff !important; 
     border: none !important;
-    border-radius: 20px !important; /* Sudut lebih bulat (lebih cute & modern) */
+    border-radius: 20px !important; 
     
-    /* Bayangan berwarna pink-ungu tipis agar serasi dengan background */
+    
     box-shadow: 0 15px 35px rgba(233, 30, 99, 0.05) !important;
     
     overflow: hidden;
     transition: all 0.4s ease;
 }
 
-/* Efek Hover (Saat mouse diarahkan) */
+
 .product:hover {
-    transform: translateY(-10px); /* Naik lebih tinggi */
-    /* Bayangan menjadi lebih tegas saat disentuh */
+    transform: translateY(-10px); 
+   
     box-shadow: 0 20px 40px rgba(233, 30, 99, 0.15) !important;
 }
 
-/* Merapikan Teks dalam Produk */
+
 .product .text {
     padding: 25px 20px !important;
     background: #ffffff !important;
     text-align: center;
 }
 
-/* Judul Kue */
+
 .product .text h3 a {
     color: #444 !important;
     font-weight: 700;
@@ -13378,31 +13360,30 @@ body {
     letter-spacing: 0.5px;
 }
 
-/* Harga Kue (Dibuat dengan Badge Lonjong) */
 .product .price {
     display: inline-block;
-    background: #fff0f5; /* Background harga pink tipis */
+    background: #fff0f5; 
     padding: 5px 15px;
     border-radius: 15px;
     margin-top: 5px;
 }
 
 .product .price span {
-    color: #d63384 !important; /* Warna Pink Tua/Magenta untuk harga (Eye Catching) */
+    color: #d63384 !important; 
     font-weight: 700;
     font-size: 15px;
 }
 
-/* Tombol Ikon (Love/Cart) di atas gambar */
+
 .product .bottom-area a {
-    background: #82ae46 !important; /* Tetap hijau logo agar kontras */
+    background: #82ae46 !important; 
     border-color: #82ae46 !important;
 }
 .product .bottom-area a i {
     color: #fff !important;
 }
 
-/* C. LAYANAN (SERVICES - Bebas Ongkir dll) */
+
 .services {
     background: #ffffff !important;
     padding: 30px !important;
@@ -13410,106 +13391,103 @@ body {
     /* Bayangan peach lembut */
     box-shadow: 0 10px 30px rgba(255, 150, 150, 0.1); 
     transition: transform 0.3s ease;
-    border: 1px solid #fff5f8; /* Garis tepi pink sangat tipis */
+    border: 1px solid #fff5f8; 
 }
 
 .services:hover {
     transform: translateY(-5px);
 }
 
-/* B. KOTAK PRODUK (Tetap Putih agar Kontras dengan Background) */
+
 .product {
     background: #ffffff !important;
     border: none !important;
-    border-radius: 15px !important; /* Sudut sedikit lebih tegas tapi tumpul */
+    border-radius: 15px !important; /
     
-    /* Bayangan yang lebih modern (seperti melayang) */
+    
     box-shadow: 0 10px 40px -10px rgba(0,64,128,0.1) !important;
     
     overflow: hidden;
     transition: all 0.3s cubic-bezier(.25,.8,.25,1);
 }
 
-/* Efek Hover: Naik sedikit + Bayangan menebal */
+
 .product:hover {
     transform: translateY(-5px);
     box-shadow: 0 20px 50px -10px rgba(0,64,128,0.2) !important;
 }
 
-/* Merapikan Teks dalam Produk */
+
 .product .text {
     padding: 20px !important;
     background: #ffffff !important;
 }
 
-/* Judul Kue */
+
 .product .text h3 a {
-    color: #2c3e50 !important; /* Biru gelap (senada dengan Topbar) */
+    color: #2c3e50 !important; 
     font-weight: 700;
     font-size: 16px;
 }
 
 /* Harga Kue */
 .product .price span {
-    color: #e74c3c !important; /* Merah Coral (Warna "Diskon/Harga" psikologis) */
+    color: #e74c3c !important; 
     font-weight: 600;
     font-size: 15px;
 }
 
-/* C. LAYANAN (SERVICES) */
+
 .services {
     background: #ffffff !important;
     padding: 30px !important;
     border-radius: 15px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.05); /* Bayangan soft */
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05); 
     transition: transform 0.3s ease;
 }
 
 .services:hover {
-    transform: translateY(-5px); /* Efek interaktif saat disentuh kursor */
-}/* B. MENDESAIN ULANG KOTAK PRODUK (AGAR MENONJOL) */
-/* Karena background sudah krem, kotak produk kita buat Putih Bersih + Bayangan */
+    transform: translateY(-5px); 
+}
 .product {
   background: #ffffff !important;
-  border: none !important; /* Hapus garis pinggir jelek */
-  border-radius: 20px !important; /* Sudut membulat modern */
-  /* Bayangan lembut (Soft Shadow) untuk efek 3D */
+  border: none !important; 
+  border-radius: 20px !important; 
+
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05) !important;
-  overflow: hidden; /* Agar gambar tidak keluar dari sudut bulat */
-  transition: all 0.4s ease; /* Animasi halus */
+  overflow: hidden; 
+  transition: all 0.4s ease; 
 }
 
-/* Efek saat mouse diarahkan ke Kue (Hover Effect) */
 .product:hover {
-  transform: translateY(-8px); /* Kue seolah melayang naik */
-  box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.1) !important; /* Bayangan makin kuat */
+  transform: translateY(-8px); 
+  box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.1) !important; 
 }
 
-/* Merapikan Teks di dalam kartu produk */
+
 .product .text {
   padding: 25px 20px !important;
   background: #ffffff !important;
 }
 
 .product .text h3 a {
-  color: #2d3436 !important; /* Judul kue warna gelap tegas */
+  color: #2d3436 !important; 
   font-weight: 700;
 }
 
 .product .price span {
-  color: #82ae46 !important; /* Harga warna hijau logo */
+  color: #82ae46 !important; 
   font-weight: 600;
 }
 
-/* C. MENDESAIN KOTAK LAYANAN (Bebas Ongkir, dll) */
-/* Agar seragam dengan kartu produk */
+
 .services {
   background: #ffffff !important;
   padding: 35px 25px !important;
   border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03); /* Bayangan sangat halus */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03); 
   transition: all 0.3s ease;
-  margin-bottom: 30px; /* Jarak antar baris */
+  margin-bottom: 30px; 
 }
 
 .services:hover {
@@ -13517,8 +13495,8 @@ body {
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
 }
 
-/* Ikon layanan dipercantik */
+
 .services .icon {
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); /* Ikon bulat jadi timbul */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); 
 }
 
