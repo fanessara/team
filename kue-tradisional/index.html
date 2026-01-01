@@ -40,41 +40,79 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body class="goto-here">
-    <div class="py-1 bg-primary">
-      <div class="container">
-        <div
-          class="row no-gutters d-flex align-items-start align-items-center px-md-0"
-        >
-          <div class="col-lg-12 d-block">
-            <div class="row d-flex">
-              <div class="col-md pr-4 d-flex topper align-items-center">
-                <div
-                  class="icon mr-2 d-flex justify-content-center align-items-center"
-                >
-                  <span class="icon-phone2"></span>
-                </div>
-                <span class="text">+628975657350</span>
-              </div>
-              <div class="col-md pr-4 d-flex topper align-items-center">
-                <div
-                  class="icon mr-2 d-flex justify-content-center align-items-center"
-                >
-                  <span class="icon-paper-plane"></span>
-                </div>
-                <span class="text">dfani6227@gmail.com</span>
-              </div>
-              <div
-                class="col-md-5 pr-4 d-flex topper align-items-center text-lg-right"
-              >
-                <span class="text"
-                  >Pesan Kue Tradisional Favoritmu dengan Mudah</span
-                >
-              </div>
+    <style>
+    /* 1. Target Super Spesifik untuk Lingkaran Latar */
+    /* Kita gunakan 'body' di depan untuk menang prioritas */
+    body .services .icon,
+    body .media .icon {
+        background-color: #ffffff !important; /* Putih Bersih */
+        background: #ffffff !important;
+        
+        /* Garis Tepi Pink Tajam */
+        border: 2px solid #ff0055 !important; 
+        
+        /* Hapus warna bawaan template (bg-color-1, dll) */
+        color: inherit !important;
+    }
+
+    /* 2. Target Super Spesifik untuk Gambar Ikon (Truk, Sayur, dll) */
+    body .services .icon span,
+    body .services .icon i,
+    body .services .icon span::before {
+        /* WARNA PINK NEON / FANTA (Sangat Tajam) */
+        color: #ff0055 !important; 
+        fill: #ff0055 !important;
+        
+        /* Memastikan warna font ikon berubah */
+        -webkit-text-fill-color: #ff0055 !important; 
+        
+        opacity: 1 !important;
+        text-shadow: none !important;
+    }
+
+    /* 3. Efek Hover (Saat Mouse Diarahkan) - Warna Dibalik */
+    body .services:hover .icon {
+        background-color: #ff0055 !important; /* Lingkaran jadi Pink */
+        border-color: #ff0055 !important;
+        transform: scale(1.1);
+        transition: all 0.3s ease;
+    }
+
+    body .services:hover .icon span,
+    body .services:hover .icon span::before {
+        color: #ffffff !important; /* Ikon jadi Putih */
+        -webkit-text-fill-color: #ffffff !important;
+    }
+</style>
+   <div class="py-1" style="background-color: #145c38 !important; border-bottom: 1px solid rgba(255,255,255,0.1); color: #ffffff !important;">
+  <div class="container">
+    <div class="row no-gutters d-flex align-items-center px-md-0" style="height: 40px;"> <div class="col-lg-12 d-block">
+        <div class="row d-flex justify-content-between align-items-center"> <div class="col-md pr-4 d-flex topper align-items-center">
+            
+            <div class="icon mr-2 d-flex justify-content-center align-items-center">
+              <span class="icon-phone2" style="color: #ffffff !important; font-size: 14px;"></span>
             </div>
+            <span class="text" style="color: #ffffff !important; font-size: 12px; font-weight: 500;">+628975657350</span>
+            
+            <span class="mx-3" style="color: rgba(255,255,255,0.3);">|</span>
+
+            <div class="icon mr-2 d-flex justify-content-center align-items-center">
+              <span class="icon-paper-plane" style="color: #ffffff !important; font-size: 14px;"></span>
+            </div>
+            <span class="text" style="color: #ffffff !important; font-size: 12px; font-weight: 500;">dfani6227@gmail.com</span>
           </div>
+
+          <div class="col-md-5 pr-4 d-flex topper align-items-center text-lg-right justify-content-end">
+            <span class="text" style="color: #f1f8e9 !important; font-weight: 600 !important; font-style: italic; letter-spacing: 1px; font-size: 13px;">
+              Pesan Kue Tradisional Favoritmu dengan Mudah
+            </span>
+          </div>
+
         </div>
       </div>
     </div>
+  </div>
+</div>
     <nav
       class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light"
       id="ftco-navbar"
@@ -129,7 +167,7 @@
             </li>
             <li class="nav-item cta cta-colored">
               <a href="cart.html" class="nav-link"
-                ><span class="icon-shopping_cart"></span>[0]</a
+                ><span class="icon-shopping_cart">[0]</span></a
               >
             </li>
           </ul>
@@ -158,7 +196,7 @@
                 <h2 class="subheading mb-4">
                   Dengan Bahan yang berkualitas menghadirkan rasa yang nikmat
                 </h2>
-                <p><a href="#" class="btn btn-primary">Lihat Detail</a></p>
+                <p><a href="blog.html" class="btn btn-primary">Lihat Detail</a></p>
               </div>
             </div>
           </div>
@@ -957,6 +995,189 @@
       </svg>
     </div>
 
+    <div class="bottom-area d-flex px-3">
+    <div class="m-auto d-flex">
+        <a href="#" class="add-to-cart d-flex justify-content-center align-items-center text-center">
+            <span><i class="ion-ios-menu"></i></span>
+        </a>
+
+        <a href="#" 
+           class="buy-now d-flex justify-content-center align-items-center mx-1 btn-add-cart"
+           data-id="1" 
+           data-name="Kue Sus" 
+           data-price="2500"
+           data-img="images/kue sus.jpeg"> <span><i class="ion-ios-cart"></i></span>
+        </a>
+
+        <a href="#" 
+           class="heart d-flex justify-content-center align-items-center btn-add-love"
+           data-id="1" 
+           data-name="Kue Sus">
+           <span><i class="ion-ios-heart"></i></span>
+        </a>
+    </div>
+</div>
+
+<div class="bottom-area d-flex px-3">
+    <div class="m-auto d-flex">
+        <a href="#" class="add-to-cart d-flex justify-content-center align-items-center text-center">
+            <span><i class="ion-ios-menu"></i></span>
+        </a>
+
+        <a href="#" 
+           class="buy-now d-flex justify-content-center align-items-center mx-1 btn-add-cart"
+           data-id="2" 
+           data-name="Martabak Telur" 
+           data-price="2000"
+           data-img="images/martabaktelur.jpg"> <span><i class="ion-ios-cart"></i></span>
+        </a>
+
+        <a href="#" 
+           class="heart d-flex justify-content-center align-items-center btn-add-love"
+           data-id="2" 
+           data-name="Martabak Telur">
+           <span><i class="ion-ios-heart"></i></span>
+        </a>
+    </div>
+</div>
+<div class="bottom-area d-flex px-3">
+    <div class="m-auto d-flex">
+        <a href="#" class="add-to-cart d-flex justify-content-center align-items-center text-center">
+            <span><i class="ion-ios-menu"></i></span>
+        </a>
+
+        <a href="#" 
+           class="buy-now d-flex justify-content-center align-items-center mx-1 btn-add-cart"
+           data-id="3" 
+           data-name="Roti Goreng" 
+           data-price="2500"
+           data-img="images/roti goreng.jpg"> <span><i class="ion-ios-cart"></i></span>
+        </a>
+
+        <a href="#" 
+           class="heart d-flex justify-content-center align-items-center btn-add-love"
+           data-id="3" 
+           data-name="Roti Goreng">
+           <span><i class="ion-ios-heart"></i></span>
+        </a>
+    </div>
+</div>
+
+<div class="bottom-area d-flex px-3">
+    <div class="m-auto d-flex">
+        <a href="#" class="add-to-cart d-flex justify-content-center align-items-center text-center">
+            <span><i class="ion-ios-menu"></i></span>
+        </a>
+
+        <a href="#" 
+           class="buy-now d-flex justify-content-center align-items-center mx-1 btn-add-cart"
+           data-id="4" 
+           data-name="Putu Ayu" 
+           data-price="2500"
+           data-img="images/Putu ayu.jpg"> <span><i class="ion-ios-cart"></i></span>
+        </a>
+
+        <a href="#" 
+           class="heart d-flex justify-content-center align-items-center btn-add-love"
+           data-id="4" 
+           data-name="Putu Ayu">
+           <span><i class="ion-ios-heart"></i></span>
+        </a>
+    </div>
+</div>
+
+<div class="bottom-area d-flex px-3">
+    <div class="m-auto d-flex">
+        <a href="#" class="add-to-cart d-flex justify-content-center align-items-center text-center">
+            <span><i class="ion-ios-menu"></i></span>
+        </a>
+
+        <a href="#" 
+           class="buy-now d-flex justify-content-center align-items-center mx-1 btn-add-cart"
+           data-id="5" 
+           data-name="Risol Mayonaise" 
+           data-price="2000"
+           data-img="images/risol mayonais.jpg"> <span><i class="ion-ios-cart"></i></span>
+        </a>
+
+        <a href="#" 
+           class="heart d-flex justify-content-center align-items-center btn-add-love"
+           data-id="5" 
+           data-name="Risol Mayonaise">
+           <span><i class="ion-ios-heart"></i></span>
+        </a>
+    </div>
+</div>
+
+<div class="bottom-area d-flex px-3">
+    <div class="m-auto d-flex">
+        <a href="#" class="add-to-cart d-flex justify-content-center align-items-center text-center">
+            <span><i class="ion-ios-menu"></i></span>
+        </a>
+
+        <a href="#" 
+           class="buy-now d-flex justify-content-center align-items-center mx-1 btn-add-cart"
+           data-id="6" 
+           data-name="Tahu Isi" 
+           data-price="2000"
+           data-img="images/tahuisi.jpg"> <span><i class="ion-ios-cart"></i></span>
+      </a>
+
+        <a href="#" 
+           class="heart d-flex justify-content-center align-items-center btn-add-love"
+           data-id="6" 
+           data-name="Tahu Isi">
+           <span><i class="ion-ios-heart"></i></span>
+        </a>
+    </div>
+</div>
+
+<div class="bottom-area d-flex px-3">
+    <div class="m-auto d-flex">
+        <a href="#" class="add-to-cart d-flex justify-content-center align-items-center text-center">
+            <span><i class="ion-ios-menu"></i></span>
+        </a>
+
+        <a href="#" 
+           class="buy-now d-flex justify-content-center align-items-center mx-1 btn-add-cart"
+           data-id="7" 
+           data-name="Lapis Legit" 
+           data-price="2500"
+           data-img="images/product-2.jpg"> <span><i class="ion-ios-cart"></i></span>
+        </a>
+
+        <a href="#" 
+           class="heart d-flex justify-content-center align-items-center btn-add-love"
+           data-id="7" 
+           data-name="Lapis Legit">
+           <span><i class="ion-ios-heart"></i></span>
+        </a>
+    </div>
+</div>
+
+<div class="bottom-area d-flex px-3">
+    <div class="m-auto d-flex">
+        <a href="#" class="add-to-cart d-flex justify-content-center align-items-center text-center">
+            <span><i class="ion-ios-menu"></i></span>
+        </a>
+
+        <a href="#" 
+           class="buy-now d-flex justify-content-center align-items-center mx-1 btn-add-cart"
+           data-id="8" 
+           data-name="Pisang Goreng" 
+           data-price="2000"
+           data-img="images/pisanggoreng.jpg"> <span><i class="ion-ios-cart"></i></span>
+        </a>
+
+        <a href="#" 
+           class="heart d-flex justify-content-center align-items-center btn-add-love"
+           data-id="8" 
+           data-name="Pisang Goreng">
+           <span><i class="ion-ios-heart"></i></span>
+        </a>
+    </div>
+</div>
+
     <script src="js/jquery.min.js"></script>
     <script src="js/jquery-migrate-3.0.1.min.js"></script>
     <script src="js/popper.min.js"></script>
@@ -973,5 +1194,124 @@
     <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
     <script src="js/google-map.js"></script>
     <script src="js/main.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- A. INISIALISASI SAAT WEBSITE DIBUKA ---
+        updateCartCountUI(); // Cek angka keranjang saat loading
+
+        // --- B. LOGIKA TOMBOL KERANJANG (CART) ---
+        const cartButtons = document.querySelectorAll('.btn-add-cart');
+
+        cartButtons.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault(); // Mencegah link loncat ke atas
+
+                // 1. Ambil data dari tombol yang diklik
+                const product = {
+                    id: this.getAttribute('data-id'),
+                    name: this.getAttribute('data-name'),
+                    price: parseInt(this.getAttribute('data-price')),
+                    image: this.getAttribute('data-img'),
+                    quantity: 1
+                };
+
+                // 2. Simpan ke Keranjang (LocalStorage)
+                addToCart(product);
+
+                // 3. Tampilkan Notifikasi Sukses (SweetAlert)
+                Swal.fire({
+                    title: 'Berhasil Masuk Keranjang!',
+                    text: `${product.name} telah ditambahkan.`,
+                    imageUrl: product.image,
+                    imageWidth: 100,
+                    imageHeight: 100,
+                    imageAlt: 'Product Image',
+                    icon: 'success',
+                    confirmButtonText: 'Lanjut Belanja',
+                    confirmButtonColor: '#145c38', // Warna Hijau Toko
+                    showCancelButton: true,
+                    cancelButtonText: 'Lihat Keranjang',
+                    cancelButtonColor: '#d33'
+                }).then((result) => {
+                    if (result.dismiss === Swal.DismissReason.cancel) {
+                        window.location.href = "cart.html"; // Arahkan ke halaman cart
+                    }
+                });
+            });
+        });
+
+        // --- C. LOGIKA TOMBOL LOVE (WISHLIST) ---
+        const loveButtons = document.querySelectorAll('.btn-add-love');
+
+        loveButtons.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const productName = this.getAttribute('data-name');
+
+                // Efek visual tombol berubah merah
+                const icon = this.querySelector('i');
+                icon.style.color = 'red';
+
+                // Notifikasi Love
+                const Toast = Swal.mixin({
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer: 3000,
+                    timerProgressBar: true,
+                    didOpen: (toast) => {
+                        toast.addEventListener('mouseenter', Swal.stopTimer)
+                        toast.addEventListener('mouseleave', Swal.resumeTimer)
+                    }
+                });
+
+                Toast.fire({
+                    icon: 'success',
+                    title: `${productName} masuk ke Favorit!`
+                });
+            });
+        });
+    });
+
+    // --- FUNGSI UTAMA: MENYIMPAN DATA KE LOCALSTORAGE ---
+    function addToCart(product) {
+        // 1. Ambil data lama dari LocalStorage (jika ada)
+        let cart = JSON.parse(localStorage.getItem('myCart')) || [];
+
+        // 2. Cek apakah produk sudah ada di keranjang?
+        const existingProductIndex = cart.findIndex(item => item.id === product.id);
+
+        if (existingProductIndex > -1) {
+            // Jika sudah ada, tambahkan jumlahnya (Quantity +1)
+            cart[existingProductIndex].quantity += 1;
+        } else {
+            // Jika belum ada, masukkan sebagai barang baru
+            cart.push(product);
+        }
+
+        // 3. Simpan kembali ke LocalStorage
+        localStorage.setItem('myCart', JSON.stringify(cart));
+
+        // 4. Update angka di Navbar
+        updateCartCountUI();
+    }
+
+    // --- FUNGSI UPDATE ANGKA DI NAVBAR ---
+    function updateCartCountUI() {
+        let cart = JSON.parse(localStorage.getItem('myCart')) || [];
+        
+        // Hitung total semua barang (bukan cuma jenisnya, tapi jumlahnya)
+        const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+
+        // Update teks di navbar
+        const cartCountElement = document.getElementById('cart-count');
+        if (cartCountElement) {
+            cartCountElement.innerText = `[${totalItems}]`;
+        }
+    }
+</script> 
   </body>
 </html>
