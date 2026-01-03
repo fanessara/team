@@ -13500,3 +13500,35 @@ body {
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); 
 }
 
+
+/* --- MEMBUAT KARTU PRODUK SEJAJAR --- */
+
+/* 1. Paksa gambar agar tingginya sama semua */
+.product .img {
+    height: 250px !important; /* Anda bisa ubah angkanya misal 200px jika terlalu tinggi */
+    min-height: 250px;
+    background-size: cover;   /* Agar gambar tidak gepeng */
+    background-position: center center;
+    width: 100%;
+}
+
+/* 2. Pastikan kartu mengisi ruang kolom (Flexbox) */
+.col-md-6.col-lg-3 {
+    display: flex;
+    align-items: stretch; /* Memaksa kolom sama tinggi */
+}
+
+/* 3. Pastikan kotak putih produk memenuhi tinggi kolom */
+.product {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 4. (Opsional) Agar tombol harga/belanja selalu di bawah rata */
+.product .text {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}

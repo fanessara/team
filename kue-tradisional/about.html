@@ -41,17 +41,16 @@
   </head>
   <body class="goto-here">
 <style>
-    /* 1. Target Super Spesifik untuk Lingkaran Latar */
-    /* Kita gunakan 'body' di depan untuk menang prioritas */
+    
     body .services .icon,
     body .media .icon {
-        background-color: #ffffff !important; /* Putih Bersih */
+        background-color: #ffffff !important; 
         background: #ffffff !important;
         
-        /* Garis Tepi Pink Tajam */
+       
         border: 2px solid #ff0055 !important; 
         
-        /* Hapus warna bawaan template (bg-color-1, dll) */
+        
         color: inherit !important;
     }
 
@@ -166,10 +165,11 @@
               <a href="contact.html" class="nav-link">Kontak</a>
             </li>
             <li class="nav-item cta cta-colored">
-              <a href="cart.html" class="nav-link"
-                ><span class="icon-shopping_cart"></span>[0]</a
-              >
-            </li>
+  <a href="cart.html" class="nav-link">
+    <span class="icon-shopping_cart"></span>
+    <span id="cart-count">[0]</span>
+  </a>
+</li>
           </ul>
         </div>
       </div>

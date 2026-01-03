@@ -232,18 +232,28 @@
                 <div class="w-100"></div>
                 <div class="col-md-12">
                   <div class="form-group">
-                    <label for="country">Kelurahan / Kecamatan</label>
+                    <label for="country">Kelurahan / Kecamatan / Kota</label>
                     <div class="select-wrap">
                       <div class="icon">
                         <span class="ion-ios-arrow-down"></span>
                       </div>
-                      <select name="" id="" class="form-control">
-                        <option value="">Medan Amplas</option>
-                        <option value="">Medan Area</option>
-                        <option value="">Medan Tembung</option>
-                        <option value="">Medan Deli</option>
-                        <option value="">Medan Polonia</option>
-                        <option value="">Medan Petisah</option>
+                      <select
+                        name=""
+                        id="pilihan_lokasi"
+                        class="form-control"
+                        onchange="updateOngkir()"
+                      >
+                        <option value="medan">Medan Amplas (Rp 15.000)</option>
+                        <option value="medan">Medan Area (Rp 15.000)</option>
+                        <option value="medan">Medan Tembung (Rp 15.000)</option>
+                        <option value="medan">Medan Deli (Rp 15.000)</option>
+                        <option value="medan">Medan Polonia (Rp 15.000)</option>
+                        <option value="medan">Medan Petisah (Rp 15.000)</option>
+
+                        <option value="binjai">Kota Binjai (Rp 25.000)</option>
+                        <option value="luar">
+                          Luar Kota Lainnya (Rp 50.000)
+                        </option>
                       </select>
                     </div>
                   </div>
@@ -307,17 +317,7 @@
                 </div>
                 <div class="w-100"></div>
                 <div class="col-md-12">
-                  <div class="form-group mt-4">
-                    <div class="radio">
-                      <label class="mr-3"
-                        ><input type="radio" name="optradio" /> Buat Akun?
-                      </label>
-                      <label
-                        ><input type="radio" name="optradio" /> Kirim ke alamat
-                        lain</label
-                      >
-                    </div>
-                  </div>
+                  <div class="form-group mt-4"></div>
                 </div>
               </div>
             </form>
@@ -330,20 +330,17 @@
                   <h3 class="billing-heading mb-4">Total Pembayaran</h3>
                   <p class="d-flex">
                     <span>Subtotal</span>
-                    <span>Rp.0</span>
+                    <span id="checkout-subtotal">Rp.0</span>
                   </p>
                   <p class="d-flex">
                     <span>Pengiriman</span>
-                    <span>Rp.0</span>
+                    <span id="checkout-ongkir">Rp.0</span>
                   </p>
-                  <p class="d-flex">
-                    <span>Disc</span>
-                    <span>Rp.0</span>
-                  </p>
+
                   <hr />
                   <p class="d-flex total-price">
                     <span>Total</span>
-                    <span>Rp.0</span>
+                    <span id="checkout-total">Rp.0</span>
                   </p>
                 </div>
               </div>
@@ -365,21 +362,12 @@
                       <div class="radio">
                         <label
                           ><input type="radio" name="optradio" class="mr-2" />
-                          Cek Pemabayaran</label
+                          Cek Pembayaran</label
                         >
                       </div>
                     </div>
                   </div>
-                  <div class="form-group">
-                    <div class="col-md-12">
-                      <div class="radio">
-                        <label
-                          ><input type="radio" name="optradio" class="mr-2" />
-                          Paypal</label
-                        >
-                      </div>
-                    </div>
-                  </div>
+
                   <div class="form-group">
                     <div class="col-md-12">
                       <div class="checkbox">
@@ -426,7 +414,7 @@
                   class="form-control"
                   placeholder="Masukkan Alamat Email Anda"
                 />
-                <input type="submit" value="Subscribe" class="submit px-3" />
+                <input type="submit" value="Kirim" class="submit px-3" />
               </div>
             </form>
           </div>
@@ -561,26 +549,18 @@
       $(document).ready(function () {
         var quantitiy = 0;
         $(".quantity-right-plus").click(function (e) {
-         
           e.preventDefault();
-          
+
           var quantity = parseInt($("#quantity").val());
 
-         
-
           $("#quantity").val(quantity + 1);
-
-          
         });
 
         $(".quantity-left-minus").click(function (e) {
-         
           e.preventDefault();
-          
+
           var quantity = parseInt($("#quantity").val());
 
-
-      
           if (quantity > 0) {
             $("#quantity").val(quantity - 1);
           }
@@ -589,39 +569,117 @@
     </script>
 
     <script>
-      function kirimCheckoutWA() {
-       
+      document.addEventListener("DOMContentLoaded", function () {
+        updateOngkir();
+      });
+
+      function updateOngkir() {
+        let cart = JSON.parse(localStorage.getItem("keranjangBelanja")) || [];
+        let subtotal = 0;
+        cart.forEach((item) => {
+          subtotal += item.price * item.quantity;
+        });
+
+        let dropdown = document.getElementById("pilihan_lokasi");
+
+        if (!dropdown) return;
+
+        let nilaiPilihan = dropdown.value;
+        let namaLokasi = dropdown.options[dropdown.selectedIndex].text;
+        let biayaOngkir = 0;
+
+        if (nilaiPilihan === "medan") {
+          biayaOngkir = 15000;
+        } else if (nilaiPilihan === "binjai") {
+          biayaOngkir = 25000;
+        } else if (nilaiPilihan === "luar") {
+          biayaOngkir = 50000;
+        }
+
+        let totalAkhir = subtotal + biayaOngkir;
+
+        const formatRupiah = (angka) => {
+          return new Intl.NumberFormat("id-ID", {
+            style: "currency",
+            currency: "IDR",
+            minimumFractionDigits: 0,
+          }).format(angka);
+        };
+
+        document.getElementById("checkout-subtotal").innerText =
+          formatRupiah(subtotal);
+        document.getElementById("checkout-ongkir").innerText =
+          formatRupiah(biayaOngkir);
+        document.getElementById("checkout-total").innerText =
+          formatRupiah(totalAkhir);
+
+        localStorage.setItem(
+          "data_checkout_final",
+          JSON.stringify({
+            subtotal: subtotal,
+            ongkir: biayaOngkir,
+            total: totalAkhir,
+            lokasi: namaLokasi,
+          })
+        );
+      }
+
+      function kirimCheckoutWa() {
         var depan = document.getElementById("nama_depan").value;
         var belakang = document.getElementById("nama_belakang").value;
-        var alamat = document.getElementById("alamat_jalan").value;
+        var alamat = document.getElementById("alamat_lengkap").value;
         var hp = document.getElementById("nomor_hp").value;
+        var kota = document.getElementById("kota").value;
 
-       
+        let dataHarga = JSON.parse(
+          localStorage.getItem("data_checkout_final")
+        ) || { total: 0, ongkir: 0 };
+
         if (depan === "" || alamat === "" || hp === "") {
           alert("Mohon lengkapi Nama, Alamat, dan No HP!");
           return;
         }
 
-     
         var nomorTujuan = "628975657350";
+        const formatUang = (angka) => {
+          return new Intl.NumberFormat("id-ID").format(angka);
+        };
 
         var pesan =
-          "*Halo Admin Pondok Kue, Saya mau pesan!*" +
+          "*Halo Admin, Saya mau pesan Kue!*" +
           "\n\n" +
-          "*Nama:* " +
+          "👤 *Nama:* " +
           depan +
           " " +
           belakang +
           "\n" +
-          "*No HP:* " +
+          "📱 *No HP:* " +
           hp +
           "\n" +
-          "*Alamat:* " +
+          "🏠 *Alamat:* " +
           alamat +
+          ", " +
+          kota +
+          "\n" +
+          "📍 *Area Ongkir:* " +
+          (dataHarga.lokasi || "-") +
           "\n\n" +
-          "Mohon diproses, terima kasih.";
+          "*RINCIAN BIAYA:*" +
+          "\n" +
+          "💵 Subtotal: Rp " +
+          formatUang(dataHarga.subtotal) +
+          "\n" +
+          "🚚 Ongkir: Rp " +
+          formatUang(dataHarga.ongkir) +
+          "\n" +
+          "--------------------------------" +
+          "\n" +
+          "💰 *TOTAL BAYAR: Rp " +
+          formatUang(dataHarga.total) +
+          "*" +
+          "\n\n" +
+          "Mohon diproses ya kak. Terima kasih!";
 
-      
         var url =
           "https://wa.me/" + nomorTujuan + "?text=" + encodeURIComponent(pesan);
         window.open(url, "_blank");

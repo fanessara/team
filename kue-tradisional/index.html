@@ -38,41 +38,57 @@
     <link rel="stylesheet" href="css/flaticon.css" />
     <link rel="stylesheet" href="css/icomoon.css" />
     <link rel="stylesheet" href="css/style.css" />
+
+   <style>
+    
+    .product .img-prod img {
+        height: 200px !important;     
+        width: 100% !important;        
+        object-fit: cover !important;  
+    }
+
+    
+    .product .text h3 {
+        min-height: 40px !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>
   </head>
   <body class="goto-here">
     <style>
-    /* 1. Target Super Spesifik untuk Lingkaran Latar */
-    /* Kita gunakan 'body' di depan untuk menang prioritas */
+    
     body .services .icon,
     body .media .icon {
-        background-color: #ffffff !important; /* Putih Bersih */
+        background-color: #ffffff !important; 
         background: #ffffff !important;
         
-        /* Garis Tepi Pink Tajam */
+        
         border: 2px solid #ff0055 !important; 
         
-        /* Hapus warna bawaan template (bg-color-1, dll) */
+       
         color: inherit !important;
     }
 
-    /* 2. Target Super Spesifik untuk Gambar Ikon (Truk, Sayur, dll) */
+   
     body .services .icon span,
     body .services .icon i,
     body .services .icon span::before {
-        /* WARNA PINK NEON / FANTA (Sangat Tajam) */
+        
         color: #ff0055 !important; 
         fill: #ff0055 !important;
         
-        /* Memastikan warna font ikon berubah */
+       
         -webkit-text-fill-color: #ff0055 !important; 
         
         opacity: 1 !important;
         text-shadow: none !important;
     }
 
-    /* 3. Efek Hover (Saat Mouse Diarahkan) - Warna Dibalik */
+    
     body .services:hover .icon {
-        background-color: #ff0055 !important; /* Lingkaran jadi Pink */
+        background-color: #ff0055 !important; 
         border-color: #ff0055 !important;
         transform: scale(1.1);
         transition: all 0.3s ease;
@@ -80,7 +96,7 @@
 
     body .services:hover .icon span,
     body .services:hover .icon span::before {
-        color: #ffffff !important; /* Ikon jadi Putih */
+        color: #ffffff !important; 
         -webkit-text-fill-color: #ffffff !important;
     }
 </style>
@@ -165,11 +181,12 @@
             <li class="nav-item">
               <a href="contact.html" class="nav-link">Kontak</a>
             </li>
-            <li class="nav-item cta cta-colored">
-              <a href="cart.html" class="nav-link"
-                ><span class="icon-shopping_cart">[0]</span></a
-              >
-            </li>
+           <li class="nav-item cta cta-colored">
+  <a href="cart.html" class="nav-link">
+    <span class="icon-shopping_cart"></span>
+    <span id="cart-count">[0]</span>
+  </a>
+</li>
           </ul>
         </div>
       </div>
@@ -1051,14 +1068,14 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <script>
-    // 1. Jalankan saat halaman dimuat
+    
     document.addEventListener('DOMContentLoaded', function() {
         console.log("Sistem Siap (Keranjang + Favorit)");
         updateCartCount(); 
-        cekStatusFavorit(); // Cek mana yang sudah di-love
+        cekStatusFavorit(); 
     });
 
-    // --- FUNGSI KERANJANG BELANJA (YANG TADI) ---
+    
     window.tambahKeKeranjang = function(element) {
         var id = element.getAttribute('data-id');
         var name = element.getAttribute('data-name');
@@ -1079,7 +1096,7 @@
         alert("✅ " + product.name + " masuk keranjang!");
     }
 
-    // --- FUNGSI UPDATE NAVBAR ---
+    
     function updateCartCount() {
         var cart = JSON.parse(localStorage.getItem('keranjangBelanja')) || [];
         var total = 0;
