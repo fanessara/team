@@ -40,41 +40,79 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body class="goto-here">
-    <div class="py-1 bg-primary">
-      <div class="container">
-        <div
-          class="row no-gutters d-flex align-items-start align-items-center px-md-0"
-        >
-          <div class="col-lg-12 d-block">
-            <div class="row d-flex">
-              <div class="col-md pr-4 d-flex topper align-items-center">
-                <div
-                  class="icon mr-2 d-flex justify-content-center align-items-center"
-                >
-                  <span class="icon-phone2"></span>
-                </div>
-                <span class="text">+628975657350</span>
-              </div>
-              <div class="col-md pr-4 d-flex topper align-items-center">
-                <div
-                  class="icon mr-2 d-flex justify-content-center align-items-center"
-                >
-                  <span class="icon-paper-plane"></span>
-                </div>
-                <span class="text">dfani6227@gmail.com</span>
-              </div>
-              <div
-                class="col-md-5 pr-4 d-flex topper align-items-center text-lg-right"
-              >
-                <span class="text"
-                  >Pesan Kue Tradisional Favoritmu dengan Mudah</span
-                >
-              </div>
+<style>
+    /* 1. Target Super Spesifik untuk Lingkaran Latar */
+    /* Kita gunakan 'body' di depan untuk menang prioritas */
+    body .services .icon,
+    body .media .icon {
+        background-color: #ffffff !important; /* Putih Bersih */
+        background: #ffffff !important;
+        
+        /* Garis Tepi Pink Tajam */
+        border: 2px solid #ff0055 !important; 
+        
+        /* Hapus warna bawaan template (bg-color-1, dll) */
+        color: inherit !important;
+    }
+
+    /* 2. Target Super Spesifik untuk Gambar Ikon (Truk, Sayur, dll) */
+    body .services .icon span,
+    body .services .icon i,
+    body .services .icon span::before {
+        /* WARNA PINK NEON / FANTA (Sangat Tajam) */
+        color: #ff0055 !important; 
+        fill: #ff0055 !important;
+        
+        /* Memastikan warna font ikon berubah */
+        -webkit-text-fill-color: #ff0055 !important; 
+        
+        opacity: 1 !important;
+        text-shadow: none !important;
+    }
+
+    /* 3. Efek Hover (Saat Mouse Diarahkan) - Warna Dibalik */
+    body .services:hover .icon {
+        background-color: #ff0055 !important; /* Lingkaran jadi Pink */
+        border-color: #ff0055 !important;
+        transform: scale(1.1);
+        transition: all 0.3s ease;
+    }
+
+    body .services:hover .icon span,
+    body .services:hover .icon span::before {
+        color: #ffffff !important; /* Ikon jadi Putih */
+        -webkit-text-fill-color: #ffffff !important;
+    }
+</style>
+    <div class="py-1" style="background-color: #145c38 !important; border-bottom: 1px solid rgba(255,255,255,0.1); color: #ffffff !important;">
+  <div class="container">
+    <div class="row no-gutters d-flex align-items-center px-md-0" style="height: 40px;"> <div class="col-lg-12 d-block">
+        <div class="row d-flex justify-content-between align-items-center"> <div class="col-md pr-4 d-flex topper align-items-center">
+            
+            <div class="icon mr-2 d-flex justify-content-center align-items-center">
+              <span class="icon-phone2" style="color: #ffffff !important; font-size: 14px;"></span>
             </div>
+            <span class="text" style="color: #ffffff !important; font-size: 12px; font-weight: 500;">+628975657350</span>
+            
+            <span class="mx-3" style="color: rgba(255,255,255,0.3);">|</span>
+
+            <div class="icon mr-2 d-flex justify-content-center align-items-center">
+              <span class="icon-paper-plane" style="color: #ffffff !important; font-size: 14px;"></span>
+            </div>
+            <span class="text" style="color: #ffffff !important; font-size: 12px; font-weight: 500;">dfani6227@gmail.com</span>
           </div>
+
+          <div class="col-md-5 pr-4 d-flex topper align-items-center text-lg-right justify-content-end">
+            <span class="text" style="color: #f1f8e9 !important; font-weight: 600 !important; font-style: italic; letter-spacing: 1px; font-size: 13px;">
+              Pesan Kue Tradisional Favoritmu dengan Mudah
+            </span>
+          </div>
+
         </div>
       </div>
     </div>
+  </div>
+</div>
     <nav
       class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light"
       id="ftco-navbar"
@@ -112,7 +150,7 @@
                 <a class="dropdown-item" href="shop.html">Belanja</a>
                 <a class="dropdown-item" href="wishlist.html">Favorit</a>
                 <a class="dropdown-item" href="product-single.html"
-                  >Detail Product</a
+                  >Menu Utama</a
                 >
                 <a class="dropdown-item" href="cart.html">Keranjang</a>
                 <a class="dropdown-item" href="checkout.html">Pembayaran</a>
@@ -140,7 +178,7 @@
 
     <div
       class="hero-wrap hero-bread"
-      style="background-image: url('images/risol\ mayonais.jpg')"
+      style="background-image: url('images/risolmayonais.jpg')"
     >
       <div class="container">
         <div
@@ -223,7 +261,7 @@
     <section
       class="ftco-section ftco-counter img"
       id="section-counter"
-      style="background-image: url(images/lapis\ legit.jpg)"
+      style="background-image: url(images/lapislegit.jpg)"
     >
       <div class="container">
         <div class="row justify-content-center py-5">

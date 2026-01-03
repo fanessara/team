@@ -40,35 +40,78 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body class="goto-here">
-    <div class="py-1 bg-primary">
+    <div
+      class="py-1"
+      style="
+        background-color: #145c38 !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        color: #ffffff !important;
+      "
+    >
       <div class="container">
         <div
-          class="row no-gutters d-flex align-items-start align-items-center px-md-0"
+          class="row no-gutters d-flex align-items-center px-md-0"
+          style="height: 40px"
         >
           <div class="col-lg-12 d-block">
-            <div class="row d-flex">
+            <div class="row d-flex justify-content-between align-items-center">
               <div class="col-md pr-4 d-flex topper align-items-center">
                 <div
                   class="icon mr-2 d-flex justify-content-center align-items-center"
                 >
-                  <span class="icon-phone2"></span>
+                  <span
+                    class="icon-phone2"
+                    style="color: #ffffff !important; font-size: 14px"
+                  ></span>
                 </div>
-                <span class="text">+628975657350</span>
-              </div>
-              <div class="col-md pr-4 d-flex topper align-items-center">
+                <span
+                  class="text"
+                  style="
+                    color: #ffffff !important;
+                    font-size: 12px;
+                    font-weight: 500;
+                  "
+                  >+628975657350</span
+                >
+
+                <span class="mx-3" style="color: rgba(255, 255, 255, 0.3)"
+                  >|</span
+                >
+
                 <div
                   class="icon mr-2 d-flex justify-content-center align-items-center"
                 >
-                  <span class="icon-paper-plane"></span>
+                  <span
+                    class="icon-paper-plane"
+                    style="color: #ffffff !important; font-size: 14px"
+                  ></span>
                 </div>
-                <span class="text">dfani6227@gmail.com</span>
+                <span
+                  class="text"
+                  style="
+                    color: #ffffff !important;
+                    font-size: 12px;
+                    font-weight: 500;
+                  "
+                  >dfani6227@gmail.com</span
+                >
               </div>
+
               <div
-                class="col-md-5 pr-4 d-flex topper align-items-center text-lg-right"
+                class="col-md-5 pr-4 d-flex topper align-items-center text-lg-right justify-content-end"
               >
-                <span class="text"
-                  >Pesan Kue Tradisional Favoritmu dengan Mudah</span
+                <span
+                  class="text"
+                  style="
+                    color: #f1f8e9 !important;
+                    font-weight: 600 !important;
+                    font-style: italic;
+                    letter-spacing: 1px;
+                    font-size: 13px;
+                  "
                 >
+                  Pesan Kue Tradisional Favoritmu dengan Mudah
+                </span>
               </div>
             </div>
           </div>
@@ -112,7 +155,7 @@
                 <a class="dropdown-item" href="shop.html">Belanja</a>
                 <a class="dropdown-item" href="wishlist.html">Favorit</a>
                 <a class="dropdown-item" href="product-single.html"
-                  >Single Product</a
+                  >Menu Utama</a
                 >
                 <a class="dropdown-item" href="cart.html">Keranjang</a>
                 <a class="dropdown-item" href="checkout.html">Pembayaran</a>
@@ -129,7 +172,7 @@
             </li>
             <li class="nav-item cta cta-colored">
               <a href="cart.html" class="nav-link"
-                ><span class="icon-shopping_cart"></span>[0]</a
+                ><span class="icon-shopping_cart">[0]</span>[0]</a
               >
             </li>
           </ul>
@@ -190,14 +233,25 @@
                       <span><i class="ion-ios-menu"></i></span>
                     </a>
                     <a
-                      href="#"
+                      href="cart.html"
                       class="buy-now d-flex justify-content-center align-items-center mx-1"
+                      onclick="tambahKeKeranjang(this);"
+                      data-id="10"
+                      data-name="Nastar"
+                      data-price="100000"
+                      data-img="images/nastar2.jpg"
                     >
                       <span><i class="ion-ios-cart"></i></span>
                     </a>
+
                     <a
                       href="#"
-                      class="heart d-flex justify-content-center align-items-center"
+                      class="heart d-flex justify-content-center align-items-center btn-love"
+                      onclick="tambahKeFavorit(this); return false;"
+                      data-id="10"
+                      data-name="Nastar"
+                      data-price="100000"
+                      data-img="images/nastar2.jpg"
                     >
                       <span><i class="ion-ios-heart"></i></span>
                     </a>
@@ -232,14 +286,25 @@
                       <span><i class="ion-ios-menu"></i></span>
                     </a>
                     <a
-                      href="#"
+                      href="cart.html"
                       class="buy-now d-flex justify-content-center align-items-center mx-1"
+                      onclick="tambahKeKeranjang(this);"
+                      data-id="11"
+                      data-name="Brownis"
+                      data-price="100000"
+                      data-img="images/brownis.jpg"
                     >
                       <span><i class="ion-ios-cart"></i></span>
                     </a>
+
                     <a
                       href="#"
-                      class="heart d-flex justify-content-center align-items-center"
+                      class="heart d-flex justify-content-center align-items-center btn-love"
+                      onclick="tambahKeFavorit(this); return false;"
+                      data-id="11"
+                      data-name="Brownis"
+                      data-price="100000"
+                      data-img="images/brownis.jpg"
                     >
                       <span><i class="ion-ios-heart"></i></span>
                     </a>
@@ -253,13 +318,66 @@
               <a href="#" class="img-prod"
                 ><img
                   class="img-fluid"
-                  src="images/kue sus.jpeg"
+                  src="images/bakwan.jpg"
                   alt="Colorlib Template"
                 />
                 <div class="overlay"></div>
               </a>
               <div class="text py-3 pb-4 px-3 text-center">
-                <h3><a href="#">Sus</a></h3>
+                <h3><a href="#">Bakwan</a></h3>
+                <div class="d-flex">
+                  <div class="pricing">
+                    <p class="price"><span>Rp.2000</span></p>
+                  </div>
+                </div>
+                <div class="bottom-area d-flex px-3">
+                  <div class="m-auto d-flex">
+                    <a
+                      href="#"
+                      class="add-to-cart d-flex justify-content-center align-items-center text-center"
+                    >
+                      <span><i class="ion-ios-menu"></i></span>
+                    </a>
+                    <a
+                      href="cart.html"
+                      class="buy-now d-flex justify-content-center align-items-center mx-1"
+                      onclick="tambahKeKeranjang(this);"
+                      data-id="12"
+                      data-name="Bakwan"
+                      data-price="2000"
+                      data-img="images/bakwan.jpg"
+                    >
+                      <span><i class="ion-ios-cart"></i></span>
+                    </a>
+
+                    <a
+                      href="#"
+                      class="heart d-flex justify-content-center align-items-center btn-love"
+                      onclick="tambahKeFavorit(this); return false;"
+                      data-id="12"
+                      data-name="Bakwan"
+                      data-price="2000"
+                      data-img="images/bakwan.jpg"
+                    >
+                      <span><i class="ion-ios-heart"></i></span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 ftco-animate">
+            <div class="product">
+              <a href="#" class="img-prod"
+                ><img
+                  class="img-fluid"
+                  src="images/dadargulung.jpg"
+                  alt="Colorlib Template"
+                />
+                <div class="overlay"></div>
+              </a>
+              <div class="text py-3 pb-4 px-3 text-center">
+                <h3><a href="#">Dadar Gulung</a></h3>
                 <div class="d-flex">
                   <div class="pricing">
                     <p class="price"><span>Rp.2500</span></p>
@@ -274,56 +392,25 @@
                       <span><i class="ion-ios-menu"></i></span>
                     </a>
                     <a
-                      href="#"
+                      href="cart.html"
                       class="buy-now d-flex justify-content-center align-items-center mx-1"
+                      onclick="tambahKeKeranjang(this);"
+                      data-id="13"
+                      data-name="Dadar Gulung"
+                      data-price="2500"
+                      data-img="images/dadargulung.jpg"
                     >
                       <span><i class="ion-ios-cart"></i></span>
                     </a>
+
                     <a
                       href="#"
-                      class="heart d-flex justify-content-center align-items-center"
-                    >
-                      <span><i class="ion-ios-heart"></i></span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-3 ftco-animate">
-            <div class="product">
-              <a href="#" class="img-prod"
-                ><img
-                  class="img-fluid"
-                  src="images/martabaktelur.jpg"
-                  alt="Colorlib Template"
-                />
-                <div class="overlay"></div>
-              </a>
-              <div class="text py-3 pb-4 px-3 text-center">
-                <h3><a href="#">Martabak Telur</a></h3>
-                <div class="d-flex">
-                  <div class="pricing">
-                    <p class="price"><span>Rp.2500</span></p>
-                  </div>
-                </div>
-                <div class="bottom-area d-flex px-3">
-                  <div class="m-auto d-flex">
-                    <a
-                      href="#"
-                      class="add-to-cart d-flex justify-content-center align-items-center text-center"
-                    >
-                      <span><i class="ion-ios-menu"></i></span>
-                    </a>
-                    <a
-                      href="#"
-                      class="buy-now d-flex justify-content-center align-items-center mx-1"
-                    >
-                      <span><i class="ion-ios-cart"></i></span>
-                    </a>
-                    <a
-                      href="#"
-                      class="heart d-flex justify-content-center align-items-center"
+                      class="heart d-flex justify-content-center align-items-center btn-love"
+                      onclick="tambahKeFavorit(this); return false;"
+                      data-id="13"
+                      data-name="Dadar Gulung"
+                      data-price="2500"
+                      data-img="images/dadargulung.jpg"
                     >
                       <span><i class="ion-ios-heart"></i></span>
                     </a>
@@ -338,7 +425,7 @@
               <a href="#" class="img-prod"
                 ><img
                   class="img-fluid"
-                  src="images/kue salju.jpg"
+                  src="images/kuesalju.jpg"
                   alt="Colorlib Template"
                 />
 
@@ -349,7 +436,7 @@
                 <div class="d-flex">
                   <div class="pricing">
                     <p class="price">
-                      <span class="mr-2 price-dc">Rp. 130000</span
+                      <span class="mr-2 price-dc">Rp.130000</span
                       ><span class="price-sale">Rp.120000</span>
                     </p>
                   </div>
@@ -362,15 +449,26 @@
                     >
                       <span><i class="ion-ios-menu"></i></span>
                     </a>
-                    <a
-                      href="#"
+                     <a
+                      href="cart.html"
                       class="buy-now d-flex justify-content-center align-items-center mx-1"
+                      onclick="tambahKeKeranjang(this);"
+                      data-id="14"
+                      data-name="Kue Salju"
+                      data-price="120000"
+                      data-img="images/kuesalju.jpg"
                     >
                       <span><i class="ion-ios-cart"></i></span>
                     </a>
+
                     <a
                       href="#"
-                      class="heart d-flex justify-content-center align-items-center"
+                      class="heart d-flex justify-content-center align-items-center btn-love"
+                      onclick="tambahKeFavorit(this); return false;"
+                      data-id="14"
+                      data-name="Kue Salju"
+                      data-price="120000"
+                      data-img="images/kuesalju.jpg"
                     >
                       <span><i class="ion-ios-heart"></i></span>
                     </a>
@@ -404,15 +502,26 @@
                     >
                       <span><i class="ion-ios-menu"></i></span>
                     </a>
-                    <a
-                      href="#"
+                     <a
+                      href="cart.html"
                       class="buy-now d-flex justify-content-center align-items-center mx-1"
+                      onclick="tambahKeKeranjang(this);"
+                      data-id="15"
+                      data-name="Klepon"
+                      data-price="2500"
+                      data-img="images/klepon.jpeg"
                     >
                       <span><i class="ion-ios-cart"></i></span>
                     </a>
+
                     <a
                       href="#"
-                      class="heart d-flex justify-content-center align-items-center"
+                      class="heart d-flex justify-content-center align-items-center btn-love"
+                      onclick="tambahKeFavorit(this); return false;"
+                      data-id="15"
+                      data-name="Klepon"
+                      data-price="2500"
+                      data-img="images/klepon.jpeg"
                     >
                       <span><i class="ion-ios-heart"></i></span>
                     </a>
@@ -446,15 +555,26 @@
                     >
                       <span><i class="ion-ios-menu"></i></span>
                     </a>
-                    <a
-                      href="#"
+                     <a
+                      href="cart.html"
                       class="buy-now d-flex justify-content-center align-items-center mx-1"
+                      onclick="tambahKeKeranjang(this);"
+                      data-id="16"
+                      data-name="Pastel"
+                      data-price="2000"
+                      data-img="images/pastel1.jpg"
                     >
                       <span><i class="ion-ios-cart"></i></span>
                     </a>
+
                     <a
                       href="#"
-                      class="heart d-flex justify-content-center align-items-center"
+                      class="heart d-flex justify-content-center align-items-center btn-love"
+                      onclick="tambahKeFavorit(this); return false;"
+                      data-id="16"
+                      data-name="Pastel"
+                      data-price="2000"
+                      data-img="images/pastel1.jpg"
                     >
                       <span><i class="ion-ios-heart"></i></span>
                     </a>
@@ -468,7 +588,7 @@
               <a href="#" class="img-prod"
                 ><img
                   class="img-fluid"
-                  src="images/talam pulut.jpg"
+                  src="images/talampulut.jpg"
                   alt="Colorlib Template"
                 />
                 <div class="overlay"></div>
@@ -488,15 +608,26 @@
                     >
                       <span><i class="ion-ios-menu"></i></span>
                     </a>
-                    <a
-                      href="#"
+                     <a
+                      href="cart.html"
                       class="buy-now d-flex justify-content-center align-items-center mx-1"
+                      onclick="tambahKeKeranjang(this);"
+                      data-id="17"
+                      data-name="Talam Pulut"
+                      data-price="2500"
+                      data-img="images/talampulut.jpg"
                     >
                       <span><i class="ion-ios-cart"></i></span>
                     </a>
+
                     <a
                       href="#"
-                      class="heart d-flex justify-content-center align-items-center"
+                      class="heart d-flex justify-content-center align-items-center btn-love"
+                      onclick="tambahKeFavorit(this); return false;"
+                      data-id="17"
+                      data-name="Talam Pulut"
+                      data-price="2500"
+                      data-img="images/talampulut.jpg"
                     >
                       <span><i class="ion-ios-heart"></i></span>
                     </a>
@@ -535,15 +666,26 @@
                     >
                       <span><i class="ion-ios-menu"></i></span>
                     </a>
-                    <a
-                      href="#"
+                     <a
+                      href="cart.html"
                       class="buy-now d-flex justify-content-center align-items-center mx-1"
+                      onclick="tambahKeKeranjang(this);"
+                      data-id="18"
+                      data-name="Bolu Gulung"
+                      data-price="70000"
+                      data-img="images/bolugulung.jpg"
                     >
                       <span><i class="ion-ios-cart"></i></span>
                     </a>
+
                     <a
                       href="#"
-                      class="heart d-flex justify-content-center align-items-center"
+                      class="heart d-flex justify-content-center align-items-center btn-love"
+                      onclick="tambahKeFavorit(this); return false;"
+                      data-id="18"
+                      data-name="Bolu Gulung"
+                      data-price="70000"
+                      data-img="images/bolugulung.jpg"
                     >
                       <span><i class="ion-ios-heart"></i></span>
                     </a>
@@ -578,14 +720,25 @@
                       <span><i class="ion-ios-menu"></i></span>
                     </a>
                     <a
-                      href="#"
+                      href="cart.html"
                       class="buy-now d-flex justify-content-center align-items-center mx-1"
+                      onclick="tambahKeKeranjang(this);"
+                      data-id="19"
+                      data-name="Talam Pandan"
+                      data-price="2500"
+                      data-img="images/talampandan.jpg"
                     >
                       <span><i class="ion-ios-cart"></i></span>
                     </a>
+
                     <a
                       href="#"
-                      class="heart d-flex justify-content-center align-items-center"
+                      class="heart d-flex justify-content-center align-items-center btn-love"
+                      onclick="tambahKeFavorit(this); return false;"
+                      data-id="19"
+                      data-name="Talam Pandan"
+                      data-price="2500"
+                      data-img="images/talampandan.jpg"
                     >
                       <span><i class="ion-ios-heart"></i></span>
                     </a>
@@ -599,7 +752,7 @@
               <a href="#" class="img-prod"
                 ><img
                   class="img-fluid"
-                  src="images/kue lapis.jpg"
+                  src="images/kuelapis.jpg"
                   alt="Colorlib Template"
                 />
                 <div class="overlay"></div>
@@ -618,16 +771,26 @@
                       class="add-to-cart d-flex justify-content-center align-items-center text-center"
                     >
                       <span><i class="ion-ios-menu"></i></span>
-                    </a>
-                    <a
-                      href="#"
+                     <a
+                      href="cart.html"
                       class="buy-now d-flex justify-content-center align-items-center mx-1"
+                      onclick="tambahKeKeranjang(this);"
+                      data-id="20"
+                      data-name="Kue Lapis"
+                      data-price="2500"
+                      data-img="images/kuelapis.jpg"
                     >
                       <span><i class="ion-ios-cart"></i></span>
                     </a>
+
                     <a
                       href="#"
-                      class="heart d-flex justify-content-center align-items-center"
+                      class="heart d-flex justify-content-center align-items-center btn-love"
+                      onclick="tambahKeFavorit(this); return false;"
+                      data-id="20"
+                      data-name="Kue Lapis"
+                      data-price="2500"
+                      data-img="images/kuelapis.jpg"
                     >
                       <span><i class="ion-ios-heart"></i></span>
                     </a>
@@ -662,14 +825,25 @@
                       <span><i class="ion-ios-menu"></i></span>
                     </a>
                     <a
-                      href="#"
+                      href="cart.html"
                       class="buy-now d-flex justify-content-center align-items-center mx-1"
+                      onclick="tambahKeKeranjang(this);"
+                      data-id="21"
+                      data-name="Cantik Manis"
+                      data-price="2500"
+                      data-img="images/cantikmanis.jpg"
                     >
                       <span><i class="ion-ios-cart"></i></span>
                     </a>
+
                     <a
                       href="#"
-                      class="heart d-flex justify-content-center align-items-center"
+                      class="heart d-flex justify-content-center align-items-center btn-love"
+                      onclick="tambahKeFavorit(this); return false;"
+                      data-id="21"
+                      data-name="Cantik Manis"
+                      data-price="2500"
+                      data-img="images/cantikmanis.jpg"
                     >
                       <span><i class="ion-ios-heart"></i></span>
                     </a>
@@ -832,8 +1006,110 @@
     <script src="js/jquery.animateNumber.min.js"></script>
     <script src="js/bootstrap-datepicker.js"></script>
     <script src="js/scrollax.min.js"></script>
-    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
-    <script src="js/google-map.js"></script>
+    <!-- <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script> -->
+    <!-- <script src="js/google-map.js"></script> -->
     <script src="js/main.js"></script>
+
+    <script>
+      
+      document.addEventListener("DOMContentLoaded", function () {
+        console.log("Halaman Belanja Siap!");
+        updateCartCount(); 
+        cekStatusFavorit(); 
+      });
+
+      
+      window.tambahKeKeranjang = function (element) {
+        var id = element.getAttribute("data-id");
+        var name = element.getAttribute("data-name");
+        var price = element.getAttribute("data-price");
+        var img = element.getAttribute("data-img");
+
+        if (!id || !name || !price) {
+          alert("Error: Data produk tidak lengkap di HTML!");
+          return;
+        }
+
+        var product = {
+          id: id,
+          name: name,
+          price: parseInt(price),
+          image: img,
+          quantity: 1,
+        };
+
+        // Simpan ke 'keranjangBelanja'
+        var cart = JSON.parse(localStorage.getItem("keranjangBelanja")) || [];
+        var existing = cart.find((item) => item.id === product.id);
+
+        if (existing) {
+          existing.quantity += 1;
+        } else {
+          cart.push(product);
+        }
+
+        localStorage.setItem("keranjangBelanja", JSON.stringify(cart));
+
+        
+        var currentSold =
+          parseInt(localStorage.getItem("sold_count_" + id)) || 0;
+        localStorage.setItem("sold_count_" + id, currentSold + 1);
+
+        updateCartCount();
+        alert("✅ " + product.name + " berhasil masuk keranjang!");
+      };
+
+      
+      window.tambahKeFavorit = function (element) {
+        var id = element.getAttribute("data-id");
+        var name = element.getAttribute("data-name");
+        var price = element.getAttribute("data-price");
+        var img = element.getAttribute("data-img");
+
+        var product = { id: id, name: name, price: price, image: img };
+        var favorites = JSON.parse(localStorage.getItem("listFavorit")) || [];
+        var existingIndex = favorites.findIndex(
+          (item) => item.id === product.id
+        );
+        var icon = element.querySelector("i");
+
+        if (existingIndex !== -1) {
+          
+          favorites.splice(existingIndex, 1);
+          alert("💔 " + product.name + " dihapus dari Favorit.");
+          if (icon) icon.style.color = "";
+        } else {
+          
+          favorites.push(product);
+          alert("❤️ " + product.name + " masuk ke Favorit!");
+          if (icon) icon.style.color = "#ff0055";
+        }
+
+        localStorage.setItem("listFavorit", JSON.stringify(favorites));
+      };
+
+      
+      function updateCartCount() {
+        var cart = JSON.parse(localStorage.getItem("keranjangBelanja")) || [];
+        var total = 0;
+        cart.forEach((item) => (total += item.quantity));
+        var countElem = document.getElementById("cart-count");
+        if (countElem) countElem.innerText = "[" + total + "]";
+      }
+
+      
+      function cekStatusFavorit() {
+        var favorites = JSON.parse(localStorage.getItem("listFavorit")) || [];
+        var loveButtons = document.querySelectorAll(".btn-love");
+        loveButtons.forEach((btn) => {
+          var id = btn.getAttribute("data-id");
+          var isExist = favorites.find((item) => item.id === id);
+          if (isExist) {
+            var icon = btn.querySelector("i");
+            if (icon) icon.style.color = "#ff0055";
+          }
+        });
+      }
+    </script>
   </body>
 </html>
