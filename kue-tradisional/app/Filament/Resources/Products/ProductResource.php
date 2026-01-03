@@ -9,7 +9,9 @@ use App\Filament\Resources\Products\Schemas\ProductForm;
 use App\Filament\Resources\Products\Tables\ProductsTable;
 use App\Models\Product;
 use BackedEnum;
+use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
+use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -24,6 +26,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Forms\Set;
+use Filament\Schemas\Components\Section;
 use Illuminate\Support\Str;
 
 class ProductResource extends Resource
@@ -36,79 +39,99 @@ class ProductResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
-                Select::make('category_id')
-                    ->relationship('category', 'name')
-                    ->required()
-                    ->label('Kategori Kue'),
+        return $schema
+            ->components([
+                Section::make('Detail Produk')
+                    ->components([
+                        // 1. Kategori
+                        Select::make('category_id')
+                            ->relationship('category', 'name')
+                            ->required()
+                            ->label('Kategori'),
 
-                // Nama Kue (Otomatis generate slug)
-                TextInput::make('name')
-                    ->required()
-                    ->live(onBlur: true)
-                    ->afterStateUpdated(fn (Set $set, ?string $state) => $set('slug', Str::slug($state))),
+                        // 2. Nama Kue
+                        TextInput::make('name')
+                            ->required()
+                            ->label('Nama Kue')
+                            ->afterStateUpdatedJs(<<<'JS'
+                                let name = ($state ?? '').toLowerCase();
+                                let slug = name.replace(/\s+/g, '-').replace(/[^\w\-]+/g, '');
+                                $set('slug', slug);
+                            JS),
 
-                TextInput::make('slug')
-                    ->required()
-                    ->readOnly(),
+                        // 3. Slug
+                        TextInput::make('slug')
+                            ->disabled()
+                            ->dehydrated()
+                            ->required(),
 
-                // Harga
-                TextInput::make('price')
-                    ->numeric()
-                    ->prefix('Rp')
-                    ->required(),
+                        // 4. Harga
+                        TextInput::make('price')
+                            ->required()
+                            ->label('Harga')
+                            ->prefix('Rp')
+                            ->numeric(),
 
-                // Status Tersedia (ON/OFF)
-                Toggle::make('is_available')
-                    ->label('Stok Tersedia?')
-                    ->default(true)
-                    ->onColor('success')
-                    ->offColor('danger'),
+                        // 5. Status
+                        Toggle::make('is_available')
+                            ->label('Ready Stock?')
+                            ->default(true)
+                            ->onColor('success')
+                            ->offColor('danger'),
 
-                // Deskripsi
-                Textarea::make('description')
-                    ->columnSpanFull(),
+                        // 6. Gambar
+                        FileUpload::make('image')
+                            ->label('Foto Produk')
+                            ->image()
+                            ->directory('products')
+                            ->columnSpanFull()
+                            ->required(),
 
-                // Upload Gambar
-                FileUpload::make('image')
-                    ->directory('products') // Masuk folder storage/app/public/products
-                    ->image()
-                    ->imageEditor()
-                    ->columnSpanFull(),
-        ]);
+                        // 7. Deskripsi
+                        Textarea::make('description')
+                            ->label('Deskripsi')
+                            ->columnSpanFull(),
+                    ])
+                    ->columns(2),
+            ]);
     }
 
     public static function table(Table $table): Table
     {
         return $table
             ->columns([
-                ImageColumn::make('image')->label('Foto'),
-                
+                ImageColumn::make('image')
+                    ->label('Foto')
+                    ->circular(),
+
                 TextColumn::make('name')
+                    ->label('Nama Kue')
                     ->searchable()
-                    ->sortable()
-                    ->label('Nama Kue'),
-                    
+                    ->sortable(),
+
                 TextColumn::make('category.name')
                     ->label('Kategori')
+                    ->badge()
                     ->sortable(),
-                    
+
                 TextColumn::make('price')
+                    ->label('Harga')
                     ->money('IDR')
-                    ->label('Harga'),
-                
-                // Icon Centang/Silang
+                    ->sortable(),
+
                 IconColumn::make('is_available')
-                    ->boolean()
-                    ->label('Ready?'),
+                    ->label('Ready')
+                    ->boolean(),
             ])
-            ->filters([
-                //
-            ])
+            ->filters([])
             ->actions([
                 EditAction::make(),
                 DeleteAction::make(),
+            ])
+            ->bulkActions([
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
+                ]),
             ]);
     }
 
