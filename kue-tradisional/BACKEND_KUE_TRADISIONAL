@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "nama": "Fanesa",
+    "role": "Lead Developer / Owner",
+    "github_username": "fanessara",
+    "github_link": "https://github.com/fanessara",
+    "avatar": "https://avatars.githubusercontent.com/fanessara",
+    "skills": ["JavaScript", "Node.js", "Web Design"],
+    "status": "Active"
+  },
+  {
+    "id": 2,
+    "nama": "Muhammad Rizki Avindra Mumtaz",
+    "role": "Frontend Developer",
+    "github_username": "andi-dev",
+    "github_link": "https://github.com/andi-dev",
+    "avatar": "https://via.placeholder.com/150",
+    "skills": ["React", "CSS", "HTML"],
+    "status": "Active"
+  },
+  {
+    "id": 3,
+    "nama": "Rahmad Suhada",
+    "role": "UI/UX Designer",
+    "github_username": "sitidesign",
+    "github_link": "https://github.com/sitidesign",
+    "avatar": "https://via.placeholder.com/150",
+    "skills": ["Figma", "Adobe XD", "UI Design"],
+    "status": "Active"
+  },
+  {
+    "id": 4,
+    "nama": "M. Husni Armadi",
+    "role": "Backend Developer",
+    "github_username": "budi-backend",
+    "github_link": "https://github.com/budi-backend",
+    "avatar": "https://via.placeholder.com/150",
+    "skills": ["Python", "PostgreSQL", "Docker"],
+    "status": "Active"
+  },
+  {
+    "id": 5,
+    "nama": "Habib Aznan Dermawan",
+    "role": "QA Engineer",
+    "github_username": "rina-qa",
+    "github_link": "https://github.com/rina-qa",
+    "avatar": "https://via.placeholder.com/150",
+    "skills": ["Jest", "Selenium", "Cypress"],
+    "status": "Active"
+  }
+]
