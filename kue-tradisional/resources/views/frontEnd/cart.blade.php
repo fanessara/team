@@ -66,7 +66,6 @@
 
     @push('scripts')
     <script>
-        // Script sederhana untuk mengambil data dari LocalStorage dan menampilkannya di tabel
         document.addEventListener('DOMContentLoaded', function() {
             displayCart();
         });
@@ -85,11 +84,8 @@
             cart.forEach((item, index) => {
                 let subtotal = item.price * item.quantity;
                 total += subtotal;
-                
-                // Perbaiki path gambar jika belum ada 'images/'
-                let imgPath = item.image; 
-                // Karena di home.blade.php kita simpan path lengkap, kita pakai langsung.
-                // Note: Pastikan di JS home.blade.php asset('') nya benar.
+
+                let imgPath = item.image;
                 
                 html += `
                 <tr class="text-center">
@@ -117,7 +113,7 @@
             cart.splice(index, 1);
             localStorage.setItem('myCart', JSON.stringify(cart));
             displayCart();
-            updateCartCountUI(); // Fungsi global dari app.blade.php
+            updateCartCountUI();
         }
     </script>
     @endpush
