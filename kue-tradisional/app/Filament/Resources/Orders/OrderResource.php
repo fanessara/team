@@ -39,22 +39,22 @@ class OrderResource extends Resource
                 ->label('No. Invoice')
                 ->searchable()
                 ->sortable()
-                ->copyable(), // Fitur keren: bisa dicopy klik satu kali
+                ->copyable(),
 
             // 2. Nama Customer
             TextColumn::make('customer_name')
                 ->label('Pelanggan')
                 ->searchable()
                 ->sortable()
-                ->weight('bold'), // Tebalkan biar jelas
+                ->weight('bold'),
 
-            // 3. DAFTAR BARANG YANGDIPESAN (Ini yang kamu minta!) 🔥
-            TextColumn::make('items.product_name') // Mengambil relasi items -> kolom product_name
+            // 3. DAFTAR BARANG YANG DIPESAN
+            TextColumn::make('items.product_name')
                 ->label('Pesanan')
-                ->listWithLineBreaks() // Biar turun ke bawah (list)
-                ->limitList(3) // Kalau items lebih dari 3, muncul "... and 2 more"
-                ->bulleted() // Kasih bullet point biar rapi
-                ->searchable(), // Jadi bisa cari "Siapa yang pesan Risol?"
+                ->listWithLineBreaks()
+                ->limitList(3)
+                ->bulleted()
+                ->searchable(),
 
             // 4. Total Harga
             TextColumn::make('total_price')

@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Product;
+use App\Models\ShippingRate;
 use Illuminate\Support\Facades\Session;
 
 class CartController extends Controller
@@ -14,6 +15,8 @@ class CartController extends Controller
     public function index()
     {
         $sessionId = Session::getId();
+
+        $shippingRates = ShippingRate::all();
         
         // Cari Order yang statusnya masih 'cart' milik session ini
         $order = Order::with('items.product')
@@ -21,7 +24,7 @@ class CartController extends Controller
                       ->where('status', 'cart')
                       ->first();
 
-        return view('frontEnd.cart', compact('order'));
+        return view('frontEnd.cart', compact('order', 'shippingRates'));
     }
 
     // 2. Logic Tambah ke Keranjang (Ajax)
@@ -71,7 +74,7 @@ class CartController extends Controller
         return response()->json([
             'status' => 'success', 
             'message' => 'Masuk keranjang!',
-            'total_items' => $order->items()->sum('quantity')
+            'total_items' => $order->items()->count()
         ]);
     }
 

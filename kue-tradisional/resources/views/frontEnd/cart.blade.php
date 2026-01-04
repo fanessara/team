@@ -86,19 +86,27 @@
       
       <div class="col-lg-6 mt-5 cart-wrap ftco-animate">
         <div class="cart-total mb-3">
-            <h3>Estimasi Ongkir</h3>
-            <p>Pilih kecamatan untuk cek perkiraan harga</p>
+            <h3>Estimasi Biaya Pengiriman</h3>
+            <p>Pilih kecamatan untuk cek perkiraan ongkir</p>
             <form action="#" class="info">
                 <div class="form-group">
-                    <select id="cek_ongkir" class="form-control" onchange="cekEstimasiOngkir()">
-                        <option value="0">Pilih Lokasi...</option>
-                        <option value="15000">Medan (Rp 15.000)</option>
-                        <option value="25000">Binjai (Rp 25.000)</option>
-                        <option value="50000">Luar Kota (Rp 50.000)</option>
-                    </select>
+                    <label for="">Wilayah Pengiriman</label>
+                    <div class="select-wrap">
+                        <div class="icon"><span class="ion-ios-arrow-down"></span></div>
+                        
+                        <select id="cek_ongkir" class="form-control" onchange="hitungOngkir()">
+                            <option value="" data-price="0">Pilih Lokasi...</option>
+                            
+                            @foreach($shippingRates as $rate)
+                                <option value="{{ $rate->location }}" data-price="{{ $rate->price }}">
+                                    {{ $rate->location }} - Rp {{ number_format($rate->price, 0, ',', '.') }}
+                                </option>
+                            @endforeach
+                            
+                        </select>
+                    </div>
                 </div>
             </form>
-            <p id="hasil_estimasi" class="mt-2 font-weight-bold"></p>
         </div>
       </div>
 
@@ -110,14 +118,17 @@
             <span>Subtotal</span>
             <span>Rp {{ number_format($order->total_price, 0, ',', '.') }}</span>
           </p>
+          
           <p class="d-flex">
             <span>Pengantaran</span>
-            <span>(Hitung di Checkout)</span>
+            <span id="cart-ongkir">Rp 0</span>
           </p>
+          
           <hr>
+          
           <p class="d-flex total-price">
-            <span>Total Sementara</span>
-            <span>Rp {{ number_format($order->total_price, 0, ',', '.') }}</span>
+            <span>Total Bayar</span>
+            <span id="cart-total">Rp {{ number_format($order->total_price, 0, ',', '.') }}</span>
           </p>
         </div>
         
@@ -147,15 +158,27 @@
 
 @push('scripts')
 <script>
-    // Script Sederhana untuk Cek Estimasi Ongkir (Visual Saja)
-    function cekEstimasiOngkir() {
-        let harga = document.getElementById('cek_ongkir').value;
-        let output = document.getElementById('hasil_estimasi');
-        if(harga > 0) {
-            output.innerText = "Estimasi: Rp " + parseInt(harga).toLocaleString('id-ID');
-        } else {
-            output.innerText = "";
+    function hitungOngkir() {
+        // 1. Ambil Subtotal Murni dari PHP (Server Side)
+        let subtotal = {{ isset($order) ? $order->total_price : 0 }};
+
+        // 2. Ambil Harga Ongkir dari Dropdown
+        let dropdown = document.getElementById("cek_ongkir");
+        let ongkir = 0;
+
+        // Cek apakah user sudah memilih opsi (index > 0)
+        if (dropdown.selectedIndex > 0) {
+            let selectedOption = dropdown.options[dropdown.selectedIndex];
+            // Baca atribut data-price yang kita pasang di HTML
+            ongkir = parseInt(selectedOption.getAttribute('data-price')) || 0;
         }
+
+        // 3. Hitung Total Akhir
+        let totalAkhir = subtotal + ongkir;
+
+        // 4. Update Tampilan HTML (Format Rupiah)
+        document.getElementById("cart-ongkir").innerText = "Rp " + ongkir.toLocaleString('id-ID');
+        document.getElementById("cart-total").innerText = "Rp " + totalAkhir.toLocaleString('id-ID');
     }
 </script>
 @endpush

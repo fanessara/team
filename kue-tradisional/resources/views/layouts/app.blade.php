@@ -78,7 +78,7 @@
                                                 ->first();
                                     
                                     if($order) {
-                                        $jumlahItem = $order->items->sum('quantity');
+                                        $jumlahItem = $order->items->count();
                                     }
                                 @endphp
                                 [{{ $jumlahItem }}]

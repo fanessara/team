@@ -17,23 +17,38 @@
 
 <section class="ftco-section">
   <div class="container">
-    <form action="{{ route('checkout.store') }}" method="POST" id="checkout-form" class="billing-form">
-      @csrf <input type="hidden" name="cart_json" id="cart_json_input">
+    
+    @if(session('error'))
+        <div class="alert alert-danger">{{ session('error') }}</div>
+    @endif
+    @if($errors->any())
+        <div class="alert alert-danger">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
+    <form action="{{ route('checkout.store') }}" method="POST" class="billing-form">
+      @csrf 
+      
       <div class="row justify-content-center">
         <div class="col-xl-7 ftco-animate">
             <h3 class="mb-4 billing-heading">Detail Pengiriman</h3>
             <div class="row align-items-end">
+              
               <div class="col-md-6">
                 <div class="form-group">
                   <label>Nama Depan</label>
-                  <input type="text" name="first_name" class="form-control" required>
+                  <input type="text" name="first_name" class="form-control" placeholder="Budi" required>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="form-group">
                   <label>Nama Belakang</label>
-                  <input type="text" name="last_name" class="form-control" required>
+                  <input type="text" name="last_name" class="form-control" placeholder="Santoso" required>
                 </div>
               </div>
               
@@ -44,13 +59,16 @@
                   <label>Wilayah Pengiriman (Kecamatan/Kota)</label>
                   <div class="select-wrap">
                     <div class="icon"><span class="ion-ios-arrow-down"></span></div>
-                    <select name="city" id="pilihan_lokasi" class="form-control" onchange="updateTotalDisplay()" required>
-                      <option value="" disabled selected>Pilih Wilayah...</option>
-                      <option value="medan">Medan Area (Rp 15.000)</option>
-                      <option value="medan">Medan Amplas (Rp 15.000)</option>
-                      <option value="medan">Medan Kota (Rp 15.000)</option>
-                      <option value="binjai">Kota Binjai (Rp 25.000)</option>
-                      <option value="luar">Luar Kota Lainnya (Rp 50.000)</option>
+                    
+                    <select name="city" id="shipping_location" class="form-control" onchange="updateTotalRealtime()" required>
+                      <option value="" data-price="0" disabled selected>Pilih Wilayah...</option>
+                      
+                      @foreach($shippingRates as $rate)
+                        <option value="{{ $rate->location }}" data-price="{{ $rate->price }}">
+                            {{ $rate->location }} - Rp {{ number_format($rate->price, 0, ',', '.') }}
+                        </option>
+                      @endforeach
+                      
                     </select>
                   </div>
                 </div>
@@ -73,6 +91,13 @@
                   <input type="text" name="phone" class="form-control" placeholder="08..." required>
                 </div>
               </div>
+
+              <div class="col-md-6">
+                <div class="form-group">
+                    <label>Email (Opsional)</label>
+                    <input type="email" name="email" class="form-control" placeholder="email@contoh.com">
+                </div>
+            </div>
               
             </div>
         </div>
@@ -81,7 +106,8 @@
           <div class="row mt-5 pt-3">
             <div class="col-md-12 d-flex mb-5">
               <div class="cart-detail cart-total p-3 p-md-4">
-                <h3 class="billing-heading mb-4">Total Pembayaran</h3>
+                <h3 class="billing-heading mb-4">Rincian Pembayaran</h3>
+                
                 <p class="d-flex">
                   <span>Subtotal</span>
                   <span id="display-subtotal">Rp 0</span>
@@ -104,13 +130,20 @@
                 <div class="form-group">
                   <div class="col-md-12">
                     <div class="radio">
-                       <label><input type="radio" name="payment_method" checked class="mr-2"> Transfer Bank / QRIS (Info di WA)</label>
+                       <label><input type="radio" name="payment_method" value="transfer" checked class="mr-2"> Transfer Bank / QRIS</label>
                     </div>
                   </div>
                 </div>
+                <div class="form-group">
+                    <div class="col-md-12">
+                        <div class="radio">
+                           <label><input type="radio" name="payment_method" value="cod" class="mr-2"> Bayar Ditempat (COD)</label>
+                        </div>
+                    </div>
+                </div>
                 
                 <p>
-                    <button type="submit" onclick="siapkanDataCheckout()" class="btn btn-primary py-3 px-4 w-100">
+                    <button type="submit" class="btn btn-primary py-3 px-4 w-100">
                         Buat Pesanan & Chat Admin
                     </button>
                 </p>
@@ -127,44 +160,39 @@
 
 @push('scripts')
 <script>
+    // 1. Ambil Subtotal Murni dari Database PHP
+    // (Kita ambil items->sum('subtotal') untuk memastikan harga murni barang)
+    const subtotalAsli = {{ $order->items->sum('subtotal') }};
+
     document.addEventListener("DOMContentLoaded", function () {
-        updateTotalDisplay();
+        // 2. Jalankan perhitungan saat halaman pertama kali dibuka
+        updateTotalRealtime();
     });
 
-    // 1. Tampilkan Hitungan Total di Halaman (Visual Saja)
-    function updateTotalDisplay() {
-        let cart = JSON.parse(localStorage.getItem("keranjangBelanja")) || [];
+    function updateTotalRealtime() {
+        // Ambil Elemen Dropdown
+        let dropdown = document.getElementById("shipping_location");
         
-        // Hitung Subtotal
-        let subtotal = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
-
-        // Cek Pilihan Lokasi
-        let dropdown = document.getElementById("pilihan_lokasi");
+        // Ambil Ongkir dari atribut data-price
+        // Kalau belum pilih (index -1 atau 0), anggap 0
         let ongkir = 0;
-        let selectedValue = dropdown.value;
+        if(dropdown.selectedIndex > 0) {
+            let selectedOption = dropdown.options[dropdown.selectedIndex];
+            ongkir = parseInt(selectedOption.getAttribute('data-price')) || 0;
+        }
 
-        if (selectedValue === "medan") ongkir = 15000;
-        else if (selectedValue === "binjai") ongkir = 25000;
-        else if (selectedValue === "luar") ongkir = 50000;
+        // Hitung Total
+        let totalAkhir = subtotalAsli + ongkir;
 
-        // Update Teks HTML
-        document.getElementById("display-subtotal").innerText = "Rp " + subtotal.toLocaleString('id-ID');
-        document.getElementById("display-ongkir").innerText = "Rp " + ongkir.toLocaleString('id-ID');
-        document.getElementById("display-total").innerText = "Rp " + (subtotal + ongkir).toLocaleString('id-ID');
+        // Render ke HTML (Format Rupiah)
+        document.getElementById("display-subtotal").innerText = formatRupiah(subtotalAsli);
+        document.getElementById("display-ongkir").innerText = formatRupiah(ongkir);
+        document.getElementById("display-total").innerText = formatRupiah(totalAkhir);
     }
 
-    // 2. FUNGSI PENTING: Pindahkan Data LocalStorage ke Input Hidden Laravel
-    function siapkanDataCheckout() {
-        let cart = localStorage.getItem("keranjangBelanja");
-        
-        // Masukkan data JSON string ke dalam input hidden biar bisa dibaca Controller
-        document.getElementById("cart_json_input").value = cart;
-
-        // Opsional: Setelah klik, kita bisa bersihkan keranjang
-        // localStorage.removeItem("keranjangBelanja"); 
-        // Tapi saran saya, hapus keranjang HANYA kalau sukses redirect.
-        // Karena ini submit form biasa, browser akan refresh.
-        // Kita bisa pasang script penghapus di halaman "Success" nanti kalau mau.
+    // Helper Function biar rapi (Rp 15.000)
+    function formatRupiah(angka) {
+        return "Rp " + angka.toLocaleString('id-ID');
     }
 </script>
 @endpush
