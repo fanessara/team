@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Profile - Fanessara</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --dark: #1e293b;
+            --bg: #f1f5f9;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 { color: var(--dark); margin-bottom: 30px; font-size: 1.5rem; }
+        
+        .team-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1100px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+            border: 1px solid #e2e8f0;
+        }
+        
+        /* Badge ID di pojok kartu */
+        .member-id {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #e2e8f0;
+            color: var(--dark);
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .card img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+        
+        .card h3 { margin: 10px 0 5px; color: var(--dark); font-size: 1.2rem; }
+        .card .role { color: var(--primary); font-weight: 600; font-size: 0.9rem; margin-bottom: 10px; }
+        
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .skill-badge {
+            background: #eff6ff;
+            color: var(--primary);
+            font-size: 0.7rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+            border: 1px solid #dbeafe;
+        }
+
+        .btn-github {
+            display: block;
+            background: var(--dark);
+            color: white;
+            padding: 10px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: opacity 0.2s;
+        }
+        .btn-github:active { opacity: 0.8; }
+    </style>
+</head>
+<body>
+
+    <h1>Core Team Database</h1>
+    <div class="team-container" id="team-list">
+        <p>Menghubungkan ke database GitHub...</p>
+    </div>
+
+    <script>
+        // Link ini merujuk langsung ke file yang Anda buat di GitHub
+        const GITHUB_JSON_URL = 'https://raw.githubusercontent.com/fanessara/team/master/members.json';
+
+        async function loadTeamData() {
+            try {
+                const response = await fetch(GITHUB_JSON_URL);
+                if (!response.ok) throw new Error('Gagal mengambil data');
+                
+                const members = await response.json();
+                const container = document.getElementById('team-list');
+                container.innerHTML = ''; 
+
+                members.forEach(member => {
+                    // Membuat elemen daftar skill
+                    const skillsHtml = member.skills.map(s => `<span class="skill-badge">${s}</span>`).join('');
+
+                    const card = `
+                        <div class="card">
+                            <span class="member-id">ID: ${member.id}</span>
+                            <img src="${member.avatar}" alt="${member.nama}">
+                            <h3>${member.nama}</h3>
+                            <div class="role">${member.role}</div>
+                            <div class="skills-container">
+                                ${skillsHtml}
+                            </div>
+                            <a href="${member.github_link}" class="btn-github" target="_blank">Buka Profil GitHub</a>
+                        </div>
+                    `;
+                    container.innerHTML += card;
+                });
+            } catch (error) {
+                document.getElementById('team-list').innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; color: red;">
+                        <p>Error: ${error.message}</p>
+                        <p>Pastikan file <b>members.json</b> sudah di-commit ke GitHub.</p>
+                    </div>`;
+            }
+        }
+
+        loadTeamData();
+    </script>
+</body>
+</html>
