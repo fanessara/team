@@ -31,6 +31,22 @@
             </div>
           </div>
         </div>
+
+        @foreach($sliders as $slider)
+          <div class="slider-item" style="background-image: url('{{ asset('storage/' . $slider->image) }}');">
+            <div class="overlay"></div>
+            <div class="container">
+              <div class="row slider-text justify-content-center align-items-center" data-scrollax-parent="true">
+                <div class="col-md-12 ftco-animate text-center">
+                  <h1 class="mb-2">{{ $slider->name }}</h1>
+                  <h2 class="subheading mb-4">Rekomendasi Terbaik Minggu Ini!</h2>
+                  <p><a href="#" class="btn btn-primary">Pesan Sekarang - Rp {{ number_format($slider->price) }}</a></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        @endforeach
+
       </div>
     </section>
 
@@ -129,125 +145,110 @@
       </div>
     </section>
 
-    <section class="ftco-section">
-      <div class="container">
-        <div class="row justify-content-center mb-3 pb-3">
-          <div class="col-md-12 heading-section text-center ftco-animate">
-            <span class="subheading">Paling Laris</span>
-            <h2 class="mb-4">Aneka Kue</h2>
-            <p>Kue favorit pelanggan dengan rasa terbaik, dibuat fresh setiap hari.</p>
+    @if($bestSellers->count() > 0)
+      <section class="ftco-section bg-light">
+          <div class="container">
+              <div class="row justify-content-center mb-3 pb-3">
+                  <div class="col-md-12 heading-section text-center ftco-animate">
+                      <span class="subheading" style="color: #ff0055; font-weight: bold;">Hot Items</span>
+                      <h2 class="mb-4">Produk Terlaris 🔥</h2>
+                      <p>Paling banyak dicari minggu ini!</p>
+                  </div>
+              </div>
+              <div class="row">
+                  @foreach($bestSellers as $product)
+                      <div class="col-md-6 col-lg-3 ftco-animate">
+                          <div class="product">
+                              <a href="#" class="img-prod">
+                                  <img class="img-fluid" src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" style="height: 200px; object-fit: cover;">
+                                  <span class="status" style="position: absolute; top: 10px; left: 10px; background: #ffc107; color: #000; padding: 2px 10px; border-radius: 4px; font-weight: bold; font-size: 12px;">BEST SELLER</span>
+                                  <div class="overlay"></div>
+                              </a>
+                              <div class="text py-3 pb-4 px-3 text-center">
+                                  <h3><a href="#">{{ $product->name }}</a></h3>
+                                  <div class="d-flex">
+                                      <div class="pricing">
+                                          <p class="price"><span class="price-sale">Rp {{ number_format($product->price, 0, ',', '.') }}</span></p>
+                                      </div>
+                                  </div>
+                                  <div class="bottom-area d-flex px-3">
+                                      <div class="m-auto d-flex">
+                                          <a href="#" class="buy-now d-flex justify-content-center align-items-center mx-1"
+                                            onclick="addToCart(this); return false;"
+                                            data-id="{{ $product->id }}"
+                                            data-name="{{ $product->name }}"
+                                            data-price="{{ $product->price }}"
+                                            data-img="{{ asset('storage/' . $product->image) }}">
+                                              <span><i class="ion-ios-cart"></i></span>
+                                          </a>
+                                          <a href="#" class="heart d-flex justify-content-center align-items-center btn-love"
+                                            onclick="tambahKeFavorit(this); return false;"
+                                            data-id="{{ $product->id }}"
+                                            data-name="{{ $product->name }}"
+                                            data-price="{{ $product->price }}"
+                                            data-img="{{ asset('storage/' . $product->image) }}">
+                                              <span><i class="ion-ios-heart"></i></span>
+                                          </a>
+                                      </div>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+                  @endforeach
+              </div>
           </div>
+      </section>
+    @endif
+
+    <section class="ftco-section">
+        <div class="container">
+            <div class="row justify-content-center mb-3 pb-3">
+                <div class="col-md-12 heading-section text-center ftco-animate">
+                    <span class="subheading">Menu Lengkap</span>
+                    <h2 class="mb-4">Aneka Kue</h2>
+                </div>
+            </div>
+            <div class="row">
+                @foreach($products as $product)
+                    <div class="col-md-6 col-lg-3 ftco-animate">
+                        <div class="product">
+                            <a href="#" class="img-prod">
+                                <img class="img-fluid" src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" style="height: 200px; object-fit: cover;">
+                                <div class="overlay"></div>
+                            </a>
+                            <div class="text py-3 pb-4 px-3 text-center">
+                                <h3><a href="#">{{ $product->name }}</a></h3>
+                                <div class="d-flex">
+                                    <div class="pricing">
+                                        <p class="price"><span class="price-sale">Rp {{ number_format($product->price, 0, ',', '.') }}</span></p>
+                                    </div>
+                                </div>
+                                <div class="bottom-area d-flex px-3">
+                                    <div class="m-auto d-flex">
+                                        <a href="#" class="buy-now d-flex justify-content-center align-items-center mx-1"
+                                          onclick="addToCart(this); return false;"
+                                          data-id="{{ $product->id }}"
+                                          data-name="{{ $product->name }}"
+                                          data-price="{{ $product->price }}"
+                                          data-img="{{ asset('storage/' . $product->image) }}">
+                                            <span><i class="ion-ios-cart"></i></span>
+                                        </a>
+                                        <a href="#" class="heart d-flex justify-content-center align-items-center btn-love"
+                                          onclick="tambahKeFavorit(this); return false;"
+                                          data-id="{{ $product->id }}"
+                                          data-name="{{ $product->name }}"
+                                          data-price="{{ $product->price }}"
+                                          data-img="{{ asset('storage/' . $product->image) }}">
+                                            <span><i class="ion-ios-heart"></i></span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
         </div>
-      </div>
-      <div class="container">
-        <div class="row">
-          
-            <div class="col-md-6 col-lg-3 ftco-animate">
-                <div class="product">
-                    <a href="#" class="img-prod">
-                        <img class="img-fluid" src="{{ asset('images/kue-sus.jpeg') }}" alt="Kue Sus">
-                        <div class="overlay"></div>
-                    </a>
-                    <div class="text py-3 pb-4 px-3 text-center">
-                        <h3><a href="#">Sus</a></h3>
-                        <div class="d-flex">
-                            <div class="pricing"><p class="price"><span class="price-sale">Rp.2000</span></p></div>
-                        </div>
-                        <div class="bottom-area d-flex px-3">
-                            <div class="m-auto d-flex">
-                                <a href="#" class="buy-now d-flex justify-content-center align-items-center mx-1 btn-add-cart"
-                                   data-id="1" data-name="Kue Sus" data-price="2000" data-img="images/kue sus.jpeg">
-                                   <span><i class="ion-ios-cart"></i></span>
-                                </a>
-                                <a href="#" class="heart d-flex justify-content-center align-items-center btn-add-love" data-id="1" data-name="Kue Sus">
-                                   <span><i class="ion-ios-heart"></i></span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-3 ftco-animate">
-                <div class="product">
-                    <a href="#" class="img-prod">
-                        <img class="img-fluid" src="{{ asset('images/martabaktelur.jpg') }}" alt="Martabak">
-                        <div class="overlay"></div>
-                    </a>
-                    <div class="text py-3 pb-4 px-3 text-center">
-                        <h3><a href="#">Martabak Telur</a></h3>
-                        <div class="d-flex">
-                            <div class="pricing"><p class="price"><span>Rp.2000</span></p></div>
-                        </div>
-                        <div class="bottom-area d-flex px-3">
-                            <div class="m-auto d-flex">
-                                <a href="#" class="buy-now d-flex justify-content-center align-items-center mx-1 btn-add-cart"
-                                   data-id="2" data-name="Martabak Telur" data-price="2000" data-img="images/martabaktelur.jpg">
-                                   <span><i class="ion-ios-cart"></i></span>
-                                </a>
-                                <a href="#" class="heart d-flex justify-content-center align-items-center btn-add-love" data-id="2" data-name="Martabak Telur">
-                                   <span><i class="ion-ios-heart"></i></span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-3 ftco-animate">
-                <div class="product">
-                    <a href="#" class="img-prod">
-                        <img class="img-fluid" src="{{ asset('images/roti-goreng.jpg') }}" alt="Roti Goreng">
-                        <div class="overlay"></div>
-                    </a>
-                    <div class="text py-3 pb-4 px-3 text-center">
-                        <h3><a href="#">Roti Goreng</a></h3>
-                        <div class="d-flex">
-                            <div class="pricing"><p class="price"><span>Rp.2000</span></p></div>
-                        </div>
-                        <div class="bottom-area d-flex px-3">
-                            <div class="m-auto d-flex">
-                                <a href="#" class="buy-now d-flex justify-content-center align-items-center mx-1 btn-add-cart"
-                                   data-id="3" data-name="Roti Goreng" data-price="2000" data-img="images/roti goreng.jpg">
-                                   <span><i class="ion-ios-cart"></i></span>
-                                </a>
-                                <a href="#" class="heart d-flex justify-content-center align-items-center btn-add-love" data-id="3" data-name="Roti Goreng">
-                                   <span><i class="ion-ios-heart"></i></span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-             <div class="col-md-6 col-lg-3 ftco-animate">
-                <div class="product">
-                    <a href="#" class="img-prod">
-                        <img class="img-fluid" src="{{ asset('images/putu-ayu.jpg') }}" alt="Putu Ayu">
-                        <div class="overlay"></div>
-                    </a>
-                    <div class="text py-3 pb-4 px-3 text-center">
-                        <h3><a href="#">Putu Ayu</a></h3>
-                        <div class="d-flex">
-                            <div class="pricing"><p class="price"><span>Rp.2000</span></p></div>
-                        </div>
-                        <div class="bottom-area d-flex px-3">
-                            <div class="m-auto d-flex">
-                                <a href="#" class="buy-now d-flex justify-content-center align-items-center mx-1 btn-add-cart"
-                                   data-id="4" data-name="Putu Ayu" data-price="2000" data-img="images/Putu ayu.jpg">
-                                   <span><i class="ion-ios-cart"></i></span>
-                                </a>
-                                <a href="#" class="heart d-flex justify-content-center align-items-center btn-add-love" data-id="4" data-name="Putu Ayu">
-                                   <span><i class="ion-ios-heart"></i></span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            </div>
-      </div>
     </section>
 
     <section class="ftco-section testimony-section">

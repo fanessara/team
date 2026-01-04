@@ -19,6 +19,8 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->decimal('price', 12, 2);
             $table->string('image')->nullable();
+            $table->boolean('is_best_seller')->default(false)->after('is_active');
+            $table->boolean('is_featured')->default(false)->after('is_best_seller');
             $table->boolean('is_active')->default(true);
             $table->timestamps();
         });

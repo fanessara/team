@@ -3,6 +3,7 @@
 @section('title', 'Belanja - Pondok Kue')
 
 @section('content')
+
     <div class="hero-wrap hero-bread" style="background-image: url('{{ asset('images/kuetampilan2.jpg') }}');">
       <div class="container">
         <div class="row no-gutters slider-text align-items-center justify-content-center">
@@ -16,41 +17,77 @@
 
     <section class="ftco-section">
       <div class="container">
+        
         <div class="row justify-content-center mb-5">
             <div class="col-md-10 mb-5 text-center">
                 <ul class="product-category">
-                    <li><a href="#" class="active">Semua</a></li>
-                    <li><a href="#">Kue Basah</a></li>
-                    <li><a href="#">Kue Kering</a></li>
-                    <li><a href="#">Gorengan</a></li>
+                    <li>
+                        <a href="{{ route('shop') }}" 
+                           class="{{ !request('category') ? 'active' : '' }}">
+                           Semua
+                        </a>
+                    </li>
+                    
+                    @foreach($categories as $category)
+                    <li>
+                        <a href="{{ route('shop', ['category' => $category->slug]) }}"
+                           class="{{ request('category') == $category->slug ? 'active' : '' }}">
+                           {{ $category->name }}
+                        </a>
+                    </li>
+                    @endforeach
                 </ul>
             </div>
         </div>
 
         <div class="row">
+          @forelse($products as $product)
           <div class="col-md-6 col-lg-3 ftco-animate">
             <div class="product">
-              <a href="{{ route('product.single') }}" class="img-prod">
-                <img class="img-fluid" src="{{ asset('images/nastar2.jpg') }}" alt="Nastar">
+              <a href="#" class="img-prod">
+                <img class="img-fluid" 
+                     src="{{ asset('storage/' . $product->image) }}" 
+                     alt="{{ $product->name }}"
+                     style="height: 200px; object-fit: cover;">
+                
+                @if($product->is_best_seller)
+                    <span class="status" style="background: #ffc107; color:#000;">Best Seller</span>
+                @endif
+                
                 <div class="overlay"></div>
               </a>
+              
               <div class="text py-3 pb-4 px-3 text-center">
-                <h3><a href="#">Nastar</a></h3>
+                <h3><a href="#">{{ $product->name }}</a></h3>
                 <div class="d-flex">
                   <div class="pricing">
-                    <p class="price"><span class="mr-2 price-dc">Rp.120.000</span><span class="price-sale">Rp.100.000</span></p>
+                    <p class="price">
+                        <span class="price-sale">Rp {{ number_format($product->price, 0, ',', '.') }}</span>
+                    </p>
                   </div>
                 </div>
+                
                 <div class="bottom-area d-flex px-3">
                   <div class="m-auto d-flex">
                     <a href="#" class="add-to-cart d-flex justify-content-center align-items-center text-center">
                       <span><i class="ion-ios-menu"></i></span>
                     </a>
-                    <a href="#" class="buy-now d-flex justify-content-center align-items-center mx-1 btn-add-cart" 
-                       data-id="99" data-name="Nastar" data-price="100000" data-img="images/nastar2.jpg">
+                    
+                    <a href="#" class="buy-now d-flex justify-content-center align-items-center mx-1" 
+                       onclick="addToCart(this); return false;"
+                       data-id="{{ $product->id }}" 
+                       data-name="{{ $product->name }}" 
+                       data-price="{{ $product->price }}" 
+                       data-img="{{ asset('storage/' . $product->image) }}">
                       <span><i class="ion-ios-cart"></i></span>
                     </a>
-                    <a href="#" class="heart d-flex justify-content-center align-items-center btn-add-love">
+                    
+                    <a href="#" class="heart d-flex justify-content-center align-items-center btn-love"
+                       onclick="tambahKeFavorit(this); return false;"
+                       data-id="{{ $product->id }}" 
+                       data-name="{{ $product->name }}" 
+                       data-price="{{ $product->price }}" 
+                       data-img="{{ asset('storage/' . $product->image) }}">
                       <span><i class="ion-ios-heart"></i></span>
                     </a>
                   </div>
@@ -58,53 +95,44 @@
               </div>
             </div>
           </div>
-
-          <div class="col-md-6 col-lg-3 ftco-animate">
-            <div class="product">
-              <a href="{{ route('product.single') }}" class="img-prod">
-                <img class="img-fluid" src="{{ asset('images/kue sus.jpeg') }}" alt="Sus">
-                <div class="overlay"></div>
-              </a>
-              <div class="text py-3 pb-4 px-3 text-center">
-                <h3><a href="#">Sus</a></h3>
-                <div class="d-flex">
-                  <div class="pricing">
-                    <p class="price"><span>Rp.2.500</span></p>
-                  </div>
-                </div>
-                <div class="bottom-area d-flex px-3">
-                   <div class="m-auto d-flex">
-                    <a href="#" class="add-to-cart d-flex justify-content-center align-items-center text-center">
-                      <span><i class="ion-ios-menu"></i></span>
-                    </a>
-                    <a href="#" class="buy-now d-flex justify-content-center align-items-center mx-1 btn-add-cart" 
-                       data-id="1" data-name="Kue Sus" data-price="2500" data-img="images/kue sus.jpeg">
-                      <span><i class="ion-ios-cart"></i></span>
-                    </a>
-                    <a href="#" class="heart d-flex justify-content-center align-items-center btn-add-love">
-                      <span><i class="ion-ios-heart"></i></span>
-                    </a>
-                  </div>
-                </div>
-              </div>
+          @empty
+            <div class="col-12 text-center">
+                <h3>Produk tidak ditemukan di kategori ini. 😔</h3>
             </div>
-          </div>
-
-          </div>
+          @endforelse
+        </div>
         
         <div class="row mt-5">
           <div class="col text-center">
             <div class="block-27">
-              <ul>
-                <li><a href="#">&lt;</a></li>
-                <li class="active"><span>1</span></li>
-                <li><a href="#">2</a></li>
-                <li><a href="#">3</a></li>
-                <li><a href="#">&gt;</a></li>
-              </ul>
+              {{ $products->appends(request()->input())->links() }}
             </div>
           </div>
         </div>
+
       </div>
     </section>
+
+    <style>
+        .block-27 nav .pagination {
+            justify-content: center;
+        }
+        .block-27 .page-item.active .page-link {
+            background: #ff0055;
+            border-color: #ff0055;
+            color: #fff;
+        }
+        .block-27 .page-link {
+            color: #000;
+            margin: 0 5px;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            padding: 0;
+            text-align: center;
+            border: 1px solid #e6e6e6;
+        }
+    </style>
+
 @endsection

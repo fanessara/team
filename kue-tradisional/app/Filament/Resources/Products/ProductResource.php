@@ -73,17 +73,27 @@ class ProductResource extends Resource
                             ->numeric(),
 
                         // 5. Status
-                        Toggle::make('is_available')
+                        Toggle::make('is_active')
                             ->label('Ready Stock?')
                             ->default(true)
                             ->onColor('success')
                             ->offColor('danger'),
+                        
+                        Toggle::make('is_best_seller')
+                            ->label('Produk Terlaris?')
+                            ->onColor('warning'),
+                        
+                        Toggle::make('is_featured')
+                            ->label('Produk Unggulan/Favorit?')
+                            ->onColor('info'),
 
                         // 6. Gambar
                         FileUpload::make('image')
                             ->label('Foto Produk')
                             ->image()
                             ->directory('products')
+                            ->disk('public')
+                            ->visibility('public')
                             ->columnSpanFull()
                             ->required(),
 
@@ -92,7 +102,7 @@ class ProductResource extends Resource
                             ->label('Deskripsi')
                             ->columnSpanFull(),
                     ])
-                    ->columns(2),
+                    ->columns(3),
             ]);
     }
 
@@ -102,7 +112,8 @@ class ProductResource extends Resource
             ->columns([
                 ImageColumn::make('image')
                     ->label('Foto')
-                    ->circular(),
+                    ->circular()
+                    ->sortable(),
 
                 TextColumn::make('name')
                     ->label('Nama Kue')
@@ -119,9 +130,21 @@ class ProductResource extends Resource
                     ->money('IDR')
                     ->sortable(),
 
-                IconColumn::make('is_available')
+                IconColumn::make('is_active')
                     ->label('Ready')
                     ->boolean(),
+                    
+                IconColumn::make('is_best_seller')
+                    ->label('Best Seller')
+                    ->boolean()
+                    ->trueColor('warning')
+                    ->falseColor('gray'),
+
+                IconColumn::make('is_featured')
+                    ->label('Featured')
+                    ->boolean()
+                    ->trueColor('info')
+                    ->falseColor('gray'),
             ])
             ->filters([])
             ->actions([
